@@ -29,9 +29,12 @@ export class SnakeView {
     window.addEventListener('pagehide', onHide);
   }
   render(model) {
-    this.score.textContent = `Счёт: ${model.score}`;
-    this.status.textContent = model.message;
-    this.pause.textContent = model.paused ? 'Продолжить' : 'Пауза';
+    // Не переписываем DOM на каждом кадре, если значения не изменились.
+    const score = `Счёт: ${model.score}`;
+    const pause = model.paused ? 'Продолжить' : 'Пауза';
+    if (this.score.textContent !== score) this.score.textContent = score;
+    if (this.status.textContent !== model.message) this.status.textContent = model.message;
+    if (this.pause.textContent !== pause) this.pause.textContent = pause;
     this.draw(model);
   }
   draw({ snake, apple }) {

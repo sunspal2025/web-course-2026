@@ -27,8 +27,9 @@ export class FeedView {
     return this.sentinel.getBoundingClientRect().top < window.innerHeight + 200;
   }
   render(model) {
+    const visible = model.visible;
     const fragment = document.createDocumentFragment();
-    model.visible.forEach((post) => {
+    visible.forEach((post) => {
       const article = document.createElement('article');
       article.className = 'panel';
       const author = document.createElement('p');
@@ -43,8 +44,8 @@ export class FeedView {
     });
     this.list.replaceChildren(fragment);
     this.list.setAttribute('aria-busy', String(model.loading));
-    this.empty.hidden = model.visible.length > 0 || !model.posts.length;
-    this.count.textContent = `Загружено: ${model.posts.length} · Показано: ${model.visible.length}`;
+    this.empty.hidden = visible.length > 0 || !model.posts.length;
+    this.count.textContent = `Загружено: ${model.posts.length} · Показано: ${visible.length}`;
     this.status.textContent = model.status;
     this.retry.hidden = !model.failed;
   }
