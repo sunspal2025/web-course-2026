@@ -9,3 +9,8 @@
 [Полный вывод](tests-output.txt) · [Изображение вывода терминала](tests-result.png)
 
 ![Результат npm test](tests-result.png)
+
+
+## Разделение MVC
+
+Тестовая лабораторная, отдельного приложения нет. Jest проверяет модель `task4/model.mjs`, RTL/Vitest — React-интерфейс и сортировку. Дополнительные проверки моделей: `node --test verification/mvc-models.test.mjs` из корня.

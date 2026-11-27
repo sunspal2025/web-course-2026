@@ -2,8 +2,8 @@
   "name": "course-tests",
   "private": true,
   "scripts": {
-    "test": "jest --runInBand && vitest run",
-    "test:unit": "jest --runInBand",
+    "test": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand && vitest run",
+    "test:unit": "node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand",
     "test:react": "vitest run"
   },
   "devDependencies": {

@@ -1,4 +1,7 @@
-const { generateSecret, validateGuess, countBullsAndCows } = require('../task4/script.js');
+let generateSecret, validateGuess, countBullsAndCows;
+beforeAll(async () => {
+  ({ generateSecret, validateGuess, countBullsAndCows } = await import('../task4/model.mjs'));
+});
 describe('Быки и коровы: реальная игровая логика', () => {
   test('смешанный случай', () =>
     expect(countBullsAndCows('1234', '1356')).toEqual({ bulls: 1, cows: 1 }));
