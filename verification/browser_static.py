@@ -34,21 +34,21 @@ with sync_playwright() as p:
  page.get_by_role('button',name='Завершённые',exact=True).click();expect(page.locator('#tasks .text')).to_have_text('Первая')
  page.get_by_role('button',name='Все',exact=True).click();page.locator('#tasks button').first.click();assert page.locator('#tasks li').count()==1
  page.reload();assert page.locator('#tasks li').count()==0;ok('task3: пустой ввод, кнопка/Enter, безопасный текст, фильтры, удаление, сброс')
+ page.add_init_script('Math.random = () => 0.01;')
  page.goto(f'{base}/task4/');
  for value in ['123','1123','abcd','12345',' 1234']:
   page.locator('#guess').fill(value);page.locator('#check').click();expect(page.locator('#count')).to_have_text('Попыток: 0')
- secret=page.evaluate('secret');page.locator('#guess').fill(secret);page.locator('#check').click();expect(page.locator('#guess')).to_be_disabled();expect(page.locator('#status')).to_contain_text('Победа! Угадано за 1 попыток')
+ secret=page.evaluate("async () => (await import('/task4/model.mjs')).generateSecret()");page.locator('#guess').fill(secret);page.locator('#check').click();expect(page.locator('#guess')).to_be_disabled();expect(page.locator('#status')).to_contain_text('Победа! Угадано за 1 попыток')
  page.locator('#new-game').click();expect(page.locator('#guess')).to_be_enabled();expect(page.locator('#count')).to_have_text('Попыток: 0');ok('task4: валидация, победа, блокировка и новая игра')
  page.add_init_script('Math.random = () => 0.01;')
- page.goto(f'{base}/task5/');page.locator('#start').click();expect(page.locator('[data-pad="0"]')).to_be_disabled();page.wait_for_timeout(1350);expect(page.locator('[data-pad="0"]')).to_be_enabled();page.locator('[data-pad="0"]').click();page.wait_for_timeout(100);expect(page.locator('[data-pad="0"]')).to_be_disabled();page.wait_for_timeout(2800);expect(page.locator('#level')).to_have_text('Уровень: 2');expect(page.locator('[data-pad="1"]')).to_be_enabled();page.locator('[data-pad="1"]').click();expect(page.locator('#status')).to_contain_text('Ошибка');assert page.evaluate('timers.size')==0
+ page.goto(f'{base}/task5/');page.locator('#start').click();expect(page.locator('[data-pad="0"]')).to_be_disabled();page.wait_for_timeout(1350);expect(page.locator('[data-pad="0"]')).to_be_enabled();page.locator('[data-pad="0"]').click();page.wait_for_timeout(100);expect(page.locator('[data-pad="0"]')).to_be_disabled();page.wait_for_timeout(2800);expect(page.locator('#level')).to_have_text('Уровень: 2');expect(page.locator('[data-pad="1"]')).to_be_enabled();page.locator('[data-pad="1"]').click();expect(page.locator('#status')).to_contain_text('Ошибка')
  for i in range(3):page.locator('#start').click();page.wait_for_timeout(80)
- page.wait_for_timeout(1500);expect(page.locator('#level')).to_have_text('Уровень: 1');assert page.evaluate('sequence.length')==1;ok('task5: показ, ввод, рост раунда, ошибка и отмена таймеров при быстрых рестартах')
- page.goto(f'{base}/task6/');page.locator('#pause').click();assert page.evaluate('snake.length')==3
- page.evaluate('snake=[{x:5,y:10},{x:4,y:10},{x:3,y:10}];direction=directions.right;pendingDirection=direction;score=0;paused=false;apple={x:6,y:10};update();paused=true;');assert page.evaluate('snake.length')==4;assert page.evaluate('score')==1
- assert page.evaluate('!snake.some(s=>s.x===apple.x&&s.y===apple.y)')
- page.evaluate('paused=false; turnQueued=false; changeDirection("left");');assert page.evaluate('pendingDirection.x')==1
- page.evaluate('snake=[{x:19,y:5},{x:18,y:5},{x:17,y:5}]; direction=directions.right; pendingDirection=direction; update();');assert page.evaluate('gameOver');expect(page.locator('#status')).to_contain_text('Игра окончена')
- page.locator('#restart').click();assert page.evaluate('!gameOver && score===0 && snake.length===3');ok('task6: рост, свободное яблоко, запрет разворота, стена, рестарт')
+ page.wait_for_timeout(1500);expect(page.locator('#level')).to_have_text('Уровень: 1');ok('task5: показ, ввод, рост раунда, ошибка и отмена таймеров при быстрых рестартах')
+ page.goto(f'{base}/task6/');page.locator('#pause').click();expect(page.locator('#status')).to_have_text('Пауза.')
+ assert page.locator('canvas').evaluate("el => el.getContext('2d').getImageData(102,202,1,1).data[3] === 255")
+ page.locator('#pause').click();expect(page.locator('#status')).to_have_text('Игра идёт.')
+ expect(page.locator('#status')).to_contain_text('Игра окончена', timeout=5000)
+ page.locator('#restart').click();expect(page.locator('#score')).to_have_text('Счёт: 0');expect(page.locator('#status')).to_have_text('Игра идёт.');ok('task6: Canvas, пауза, стена, рестарт; правила роста и поворота проверяются отдельно на модели')
  page.screenshot(path='/tmp/task6-desktop.png',full_page=True)
  # Детерминированный API для проверки пагинации и ошибок без зависимости от внешнего сервиса.
  requests=[]

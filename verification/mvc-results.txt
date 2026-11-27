@@ -1,0 +1,142 @@
+MVC / DOM verification
+2026-11-27T20:49:11.852585+00:00
+
+Unit / RTL / extracted models (37 tests)
+
+> test
+> npm test --workspace=task14 && npm run test:models
+
+
+> test
+> node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand && vitest run
+
+(node:298060) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        0.458 s, estimated 1 s
+Ran all test suites.
+
+ RUN  v4.1.12 /home/gpuser/web-course-2026/task14
+
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  23:48:54
+   Duration  3.02s (transform 261ms, setup 505ms, import 332ms, tests 1.08s, environment 2.30s)
+
+
+> test:models
+> node --test verification/mvc-models.test.mjs
+
+(node:298155) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gpuser/web-course-2026/task8/model.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gpuser/web-course-2026/task8/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:298155) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gpuser/web-course-2026/task12/models/finance.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gpuser/web-course-2026/task12/package.json.
+✔ Bulls and cows: invalid guesses do not mutate state; win blocks further attempts; reset (4.992271ms)
+✔ Simon: ignores playback clicks, checks order, advances exactly once and resets (0.3952ms)
+✔ Snake: grows on apple, spawns on a free cell, forbids reversal and two turns per tick (1.267338ms)
+✔ Snake: walls, body, moving tail, paused state and full-board victory (8.768527ms)
+✔ Feed: prevents overlapping requests, keeps data on HTTP failure, retries the same page and filters locally (2.113283ms)
+✔ Finance: filters do not mutate data, invalid ranges show nothing, rounding rejects sub-cent amounts (4.064596ms)
+✔ Next finance: immutable selection, category totals, validation (15.469777ms)
+✔ Angular model: add, validate, toggle, select, remove without Angular or DOM (475.290155ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 637.643797
+
+Static browser scenarios
+PASS task1: загрузка HTML/CSS
+PASS task2: загрузка HTML/CSS
+PASS task3: загрузка HTML/CSS
+PASS task4: загрузка HTML/CSS
+PASS task5: загрузка HTML/CSS
+PASS task6: загрузка HTML/CSS
+PASS task7: загрузка HTML/CSS
+PASS task1: аватар, контакты, только Flexbox
+PASS task2: 7 ширин, меню, поля >=44px, без горизонтального скролла
+PASS task3: пустой ввод, кнопка/Enter, безопасный текст, фильтры, удаление, сброс
+PASS task4: валидация, победа, блокировка и новая игра
+PASS task5: показ, ввод, рост раунда, ошибка и отмена таймеров при быстрых рестартах
+PASS task6: Canvas, пауза, стена, рестарт; правила роста и поворота проверяются отдельно на модели
+PASS task7: пагинация до 100, debounce, локальный поиск, остановка, HTTP-ошибка и повтор
+PASS task1–7: ошибок JavaScript нет
+
+Finance / React / Next / Angular browser scenarios
+PASS task8: реальный GET/POST/PATCH/DELETE, валидация и сохранение на сервере
+PASS task9: реальный GET/POST/PATCH/DELETE, валидация и сохранение на сервере
+PASS task9: фильтры, диапазон дат, тема после перезагрузки, новая категория
+PASS task10: production-сборка, добавление, фильтры, отметка и удаление
+PASS task11: production-сборка, добавление, фильтры, отметка и удаление
+PASS task15: production-сборка, добавление, фильтры, отметка и удаление
+PASS task12–13: маршруты, CRUD, динамические детали, reload и неизвестный id
+PASS Next.js: понятная ошибка недоступного API
+PASS task8–15: ошибок JavaScript нет
+
+Next production build (successful retry)
+
+> build
+> next build --webpack
+
+▲ Next.js 16.4.3 (webpack)
+✓ Running next.config.mjs took 56ms
+
+  Creating an optimized production build ...
+⚠ Your version of Next.js is affected by a known security vulnerability. This command is continuing after the upgrade reminder.
+Reference: https://registry.npmjs.org/-/npm/v1/security/advisories/bulk
+✓ Compiled successfully in 1975ms
+  Running TypeScript ...
+  Finished TypeScript in 2ms ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/5) ...
+  Generating static pages using 7 workers (1/5) 
+  Generating static pages using 7 workers (2/5) 
+  Generating static pages using 7 workers (3/5) 
+✓ Generating static pages using 7 workers (5/5) in 846ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /add
+├ ○ /stats
+└ ƒ /transaction/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+Angular production build
+
+> build
+> ng build --base-href ./
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 165.94 kB |                46.12 kB
+polyfills.js        | polyfills     |  34.59 kB |                11.33 kB
+styles.css          | styles        |   8.03 kB |                 2.19 kB
+
+                    | Initial total | 208.55 kB |                59.64 kB
+
+Application bundle generation complete. [3.647 seconds]
+
+Output location: /home/gpuser/web-course-2026/task15/dist/todo-angular
+
+
+Additional checks: verification/snake_timing.py and verification/dom_browser.py passed.
+Vite task10/task11 production builds and static publication completed.
+Financial browser tests used a copy of db.json on port 3301; task8/db.json was left unchanged.
+Next build initially stopped with its installed-version security notice; its requested retry succeeded. Dependency upgrades were not part of this MVC refactor.

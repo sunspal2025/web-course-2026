@@ -1,28 +1,26 @@
-"""Compare fixed-step movement under two simulated display refresh rates."""
+"""Exercise the real animation controller at 60 and 144 Hz without global game state."""
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page()
+    page.add_init_script('''
+      window.requestAnimationFrame = callback => { window.__scheduledFrame = callback; return 1; };
+      window.cancelAnimationFrame = () => {};
+    ''')
     page.goto('http://127.0.0.1:8080/task6/')
-    result = page.evaluate('''() => {
-      cancelAnimationFrame(frame);
-      window.requestAnimationFrame = () => 1;
+    page.wait_for_function('typeof window.__scheduledFrame === "function"')
+    result = page.evaluate('''async () => {
+      const { SnakeView } = await import('/task6/view.mjs');
+      // Observe rendered output, without adding debug exports to production code.
+      SnakeView.prototype.draw = model => { window.__headX = model.snake[0].x; };
       function simulate(fps) {
-        startGame();
-        apple = {x: 0, y: 0};
-        for (let i = 0; i <= fps; i++) loop(i * 1000 / fps);
-        return snake[0].x;
+        document.querySelector('#restart').click();
+        for (let i = 0; i <= fps; i++) window.__scheduledFrame(i * 1000 / fps);
+        return window.__headX;
       }
-      const at60 = simulate(60), at144 = simulate(144);
-      startGame();
-      snake = [{x:5,y:5},{x:5,y:6},{x:4,y:6},{x:4,y:5},{x:4,y:4},{x:5,y:4}];
-      direction = directions.down;
-      pendingDirection = direction;
-      update();
-      return {at60, at144, selfCollision: gameOver};
+      return { at60: simulate(60), at144: simulate(144) };
     }''')
     assert result['at60'] == result['at144'] == 11, result
-    assert result['selfCollision'], result
-    print('PASS: 60/144 fps produce six moves; self-collision ends the game.', result)
+    print('PASS: actual controller produces six moves per second at 60 and 144 Hz.', result)
     browser.close()
