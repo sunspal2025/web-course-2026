@@ -7,16 +7,16 @@
 | 1 | index.html: header/main/section/nav/footer; style.css: Flexbox |
 | 2 | style.css: базовая мобильная сетка и min-width 768/1200 |
 | 3 | script.js: массив tasks, render, filter/map, обработчик submit |
-| 4 | script.js: generateSecret, validateGuess, countBullsAndCows |
-| 5 | script.js: phase, schedule, clearTimers, playSequence |
-| 6 | script.js: spawnApple, checkCollision, update, draw, loop |
-| 7 | script.js: loadMore, observer, debounce, локальный массив posts |
-| 8–9 | api.js — HTTP; ui.js — DOM; main.js — события, состояние и настройки |
-| 10 | App.jsx хранит данные, components/ получает props |
-| 11 | logic.js фильтрует/сортирует; App.jsx синхронизирует localStorage |
-| 12–13 | app/ задаёт URL; FinanceProvider хранит общий список; lib/api.js делает запросы |
+| 4 | model.mjs: generateSecret, validateGuess, countBullsAndCows; view.mjs: DOM; controller.mjs: события |
+| 5 | model.mjs: sequence/phase; controller.mjs: таймеры; view.mjs: кнопки и звук |
+| 6 | model.mjs: spawnApple/checkCollision/update; view.mjs: draw; controller.mjs: loop |
+| 7 | model.mjs: posts/fetch; view.mjs: DOM/observer; controller.mjs: debounce/загрузка |
+| 8–9 | model.js — данные/правила; view.js — DOM; controller.js — события; api.js — HTTP |
+| 10 | src/model.js — операции; controller.js — hooks; view.jsx — JSX; App.jsx — сборка |
+| 11 | model.js фильтрует/сортирует/сохраняет; controller.js синхронизирует; view.jsx отображает |
+| 12–13 | app/ задаёт URL; models/ — правила/API; controllers/ — hooks; views/ — JSX |
 | 14 | cows.unit.test.js, todo.react.test.js, sort.logic.test.js |
-| 15 | TodoService хранит массив; AppComponent получает сервис через конструктор |
+| 15 | model.ts хранит массив; controller.ts обрабатывает действия; view.html — шаблон; TodoService — DI |
 
 ## Вопросы для самопроверки
 
@@ -34,3 +34,5 @@
 12. Почему Next.js нельзя просто открыть как index.html? Приложение использует сборку и серверные динамические маршруты, для них нужен процесс Next.js.
 
 Перед защитой стоит изменить пару задач или стилей и самостоятельно пройти путь данных от формы до массива/сервера и обратно в интерфейс.
+
+Полная карта слоёв и правила DOM: [ARCHITECTURE.md](../ARCHITECTURE.md).

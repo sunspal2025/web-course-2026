@@ -75,3 +75,6 @@ Next.js имеет серверный динамический маршрут и
 Java-разработчик, сейчас Business Analyst в GP Solutions. На главной и в резюме используется фотография владельца. Дизайн всех работ объединён через design-system.css; [референс и принципы](DESIGN.md).
 
 Текущий визуальный референс: Apple из [VoltAgent/awesome-design-md](https://github.com/voltagent/awesome-design-md/tree/main/design-md/apple). Точный анализ и лицензия сохранены в references/apple/, адаптация описана в DESIGN.md.
+
+
+Архитектура MVC с отдельными файлами модели, представления и контроллера описана в [ARCHITECTURE.md](ARCHITECTURE.md).
