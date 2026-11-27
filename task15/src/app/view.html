@@ -18,13 +18,17 @@
     </form>
     <p id="error" class="error" role="alert">{{ error }}</p>
     <nav class="filters" aria-label="Фильтр задач">
-      <button type="button" (click)="filter = 'all'" [attr.aria-pressed]="filter === 'all'">
+      <button type="button" (click)="setFilter('all')" [attr.aria-pressed]="filter === 'all'">
         Все</button
-      ><button type="button" (click)="filter = 'active'" [attr.aria-pressed]="filter === 'active'">
+      ><button
+        type="button"
+        (click)="setFilter('active')"
+        [attr.aria-pressed]="filter === 'active'"
+      >
         Активные</button
       ><button
         type="button"
-        (click)="filter = 'completed'"
+        (click)="setFilter('completed')"
         [attr.aria-pressed]="filter === 'completed'"
       >
         Завершённые
@@ -39,12 +43,12 @@
         <input
           type="checkbox"
           [checked]="task.completed"
-          (change)="todos.toggle(task.id)"
+          (change)="toggle(task.id)"
           [attr.aria-label]="'Выполнено: ' + task.text"
         /><span class="text">{{ task.text }}</span
         ><button
           class="secondary"
-          (click)="todos.remove(task.id)"
+          (click)="remove(task.id)"
           [attr.aria-label]="'Удалить: ' + task.text"
         >
           Удалить
