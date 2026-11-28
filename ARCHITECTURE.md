@@ -12,9 +12,9 @@
 
 | Работа | Model | View | Controller / точка входа |
 | --- | --- | --- | --- |
-| 4 — Быки и коровы | `task4/model.mjs` | `task4/view.mjs` | `task4/controller.mjs`, запуск `script.js` |
-| 5 — Simon | `task5/model.mjs` | `task5/view.mjs`, включая звук | `task5/controller.mjs`, запуск `script.js` |
-| 6 — Змейка | `task6/model.mjs` | `task6/view.mjs`: Canvas + DOM-счётчики | `task6/controller.mjs`: rAF и фиксированный шаг, запуск `script.js` |
+| 4 — Быки и коровы | `task4/model.mjs` | `task4/view.mjs` | `task4/controller.mjs` и запуск |
+| 5 — Simon | `task5/model.mjs` | `task5/view.mjs`, включая звук | `task5/controller.mjs` и запуск |
+| 6 — Змейка | `task6/model.mjs` | `task6/view.mjs`: Canvas + DOM-счётчики | `task6/controller.mjs`: rAF и фиксированный шаг и запуск |
 | 7 — Лента | `task7/model.mjs`: fetch, данные и поиск | `task7/view.mjs`: карточки и IntersectionObserver | `task7/controller.mjs`: загрузка, debounce и жизненный цикл |
 | 8 — Финансы | `task8/model.js`, `api.js` | `task8/view.js` | `task8/controller.js`, запуск `main.js` |
 | 9 — Расширение финансов | `task9/model.js` → общая модель task8 | `task9/view.js` → общее представление task8 | `task9/controller.js` связывает собственные импорты с общим контроллером, `main.js` запускает |

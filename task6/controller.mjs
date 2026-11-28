@@ -44,3 +44,5 @@ export function startSnake() {
   });
   restart();
 }
+
+startSnake();

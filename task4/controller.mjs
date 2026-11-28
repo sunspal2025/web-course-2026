@@ -28,3 +28,5 @@ export function startBullsAndCows() {
   view.bind({ onGuess: guess, onRestart: restart });
   restart();
 }
+
+startBullsAndCows();

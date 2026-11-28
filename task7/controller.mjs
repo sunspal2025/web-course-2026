@@ -38,3 +38,5 @@ export function startFeed() {
   });
   loadMore();
 }
+
+startFeed();

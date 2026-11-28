@@ -9,4 +9,4 @@ IntersectionObserver вызывает loadMore; флаги защищают от
 
 ## Разделение MVC
 
-`model.mjs` — состояние и правила; `view.mjs` — DOM; `controller.mjs` — события и координация; `script.js` — запуск. `.mjs` — стандартные ES-модули. Открывать через HTTP-сервер, а не file://.
+`model.mjs` — состояние и правила; `view.mjs` — DOM; `controller.mjs` — события, координация и запуск; подключается напрямую в HTML. `.mjs` — стандартные ES-модули. Открывать через HTTP-сервер, а не file://.
