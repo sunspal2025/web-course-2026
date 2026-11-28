@@ -1,8 +1,8 @@
-import { SimonModel } from './model.mjs';
-import { SimonView } from './view.mjs';
+import { createSimonModel } from './model.mjs';
+import { createSimonView } from './view.mjs';
 export function startSimon() {
-  const model = new SimonModel();
-  const view = new SimonView();
+  const model = createSimonModel();
+  const view = createSimonView();
   const timers = new Set();
   function schedule(callback, delay) {
     const id = setTimeout(() => {
