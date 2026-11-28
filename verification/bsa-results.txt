@@ -1,0 +1,139 @@
+BSA revised labs: verified 2026-11-28T08:59:32.486106+00:00
+
+npm test: 15 Jest + 15 RTL/Vitest + 10 Node = 40 tests
+
+> test
+> npm test --workspace=task14 && npm run test:models
+
+
+> test
+> node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand && vitest run
+
+(node:321768) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        0.29 s, estimated 1 s
+Ran all test suites.
+
+ RUN  v4.1.12 /home/gpuser/web-course-2026/task14
+
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  11:58:41
+   Duration  2.56s (transform 392ms, setup 500ms, import 429ms, tests 1.39s, environment 1.63s)
+
+
+> test:models
+> node --test verification/mvc-models.test.mjs verification/finance-api.test.mjs
+
+GET /categories -> 200
+POST /categories -> 201
+POST /categories -> 400
+POST /transactions -> 201
+GET /transactions?category_id=3&type=expense&from=2026-11-01&to=2026-11-30 -> 200
+GET /transactions?category_id=3&type=income -> 200
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+GET /transactions?from=2026-12-01&to=2026-01-01 -> 400
+GET /transactions?category_id=1%20OR%201=1 -> 400
+PUT /transactions/99999 -> 404
+DELETE /transactions/99999 -> 404
+PUT /transactions/3 -> 200
+DELETE /transactions/3 -> 204
+GET /transactions/3 -> 404
+✔ Express and SQLite: full API contract, validation, SQL filters and persistence (133.919193ms)
+✔ Express serializes unexpected repository failures as HTTP 500 JSON (13.604147ms)
+(node:321869) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gpuser/web-course-2026/task12/models/finance.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gpuser/web-course-2026/task12/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Bulls and cows: invalid guesses do not mutate state; win blocks further attempts; reset (3.576371ms)
+✔ Simon: ignores playback clicks, checks order, advances exactly once and resets (0.309271ms)
+✔ Snake: grows on apple, spawns on a free cell, forbids reversal and two turns per tick (0.957017ms)
+✔ Snake: walls, body, moving tail, paused state and full-board victory (6.560295ms)
+✔ Feed: prevents overlapping requests, keeps data on HTTP failure, retries the same page and filters locally (0.768144ms)
+✔ Next finance: immutable selection, category totals, validation (10.673358ms)
+✔ Angular model: add, validate, toggle, select, remove without Angular or DOM (371.430213ms)
+✔ Snake fruit value controls score and gradual non-overlapping growth (0.684883ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 482.026589
+
+Static labs browser scenarios
+PASS task1: загрузка HTML/CSS
+PASS task2: загрузка HTML/CSS
+PASS task3: загрузка HTML/CSS
+PASS task4: загрузка HTML/CSS
+PASS task5: загрузка HTML/CSS
+PASS task6: загрузка HTML/CSS
+PASS task7: загрузка HTML/CSS
+PASS task1: аватар, контакты, только Flexbox
+PASS task2: 7 ширин, меню, поля >=44px, без горизонтального скролла
+PASS task3: пустой ввод, кнопка/Enter, безопасный текст, фильтры, удаление, сброс
+PASS task4: валидация, победа, блокировка и новая игра
+PASS task5: показ, ввод, рост раунда, ошибка и отмена таймеров при быстрых рестартах
+PASS task6: Canvas, пауза, стена, рестарт; правила роста и поворота проверяются отдельно на модели
+PASS task7: пагинация до 100, debounce, локальный поиск, остановка, HTTP-ошибка и повтор
+PASS task1–7: ошибок JavaScript нет
+
+Revised full-stack browser scenarios
+PASS task8: React add, initial completed state, filters, delete
+PASS task9: React add, initial completed state, filters, delete, sorting and persistence
+PASS task11: Express CRUD, PUT, SQL filter query parameters, date filter and reset
+PASS task12–13: own API routes, create/edit/delete/details and server filtering without localhost:3001
+PASS responsive pages and no uncaught JavaScript errors
+
+Snake timing
+PASS: actual controller produces six moves per second at 60 and 144 Hz. {'at60': 11, 'at144': 11}
+
+DOM checks
+PASS: task3 delegated events, checkbox focus and safe text; task7 remote text is never HTML; no page errors.
+
+Next production build with own API
+
+> build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 23ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.0s
+  Running TypeScript ...
+  Finished TypeScript in 2ms ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/5) ...
+  Generating static pages using 10 workers (1/5) 
+  Generating static pages using 10 workers (2/5) 
+  Generating static pages using 10 workers (3/5) 
+✓ Generating static pages using 10 workers (5/5) in 731ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /add
+├ ƒ /api/categories
+├ ƒ /api/transactions
+├ ƒ /api/transactions/[id]
+├ ○ /stats
+└ ƒ /transaction/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+React 8/9 and Angular 15 production builds also passed (npm run build). SQLite native prebuilds are included in Next route file traces. Browser and API tests used temporary database files and ports 3300/3301; the owner process on 3001 was left running.

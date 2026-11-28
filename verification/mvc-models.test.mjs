@@ -179,8 +179,12 @@ test('Angular model: add, validate, toggle, select, remove without Angular or DO
 
 test('Snake fruit value controls score and gradual non-overlapping growth', () => {
   const model = createSnakeModel({ fruitValue: 3 });
-  model.apple = { x: 6, y: 10 }; model.update(); model.apple = { x: 0, y: 0 };
-  model.update(); model.update();
-  assert.equal(model.score, 3); assert.equal(model.snake.length, 6);
-  assert.equal(new Set(model.snake.map(s => `${s.x},${s.y}`)).size, 6);
+  model.apple = { x: 6, y: 10 };
+  model.update();
+  model.apple = { x: 0, y: 0 };
+  model.update();
+  model.update();
+  assert.equal(model.score, 3);
+  assert.equal(model.snake.length, 6);
+  assert.equal(new Set(model.snake.map((s) => `${s.x},${s.y}`)).size, 6);
 });
