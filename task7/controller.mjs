@@ -1,8 +1,8 @@
-import { FeedModel } from './model.mjs';
-import { FeedView } from './view.mjs';
+import { createFeedModel } from './model.mjs';
+import { createFeedView } from './view.mjs';
 export function startFeed() {
-  const model = new FeedModel();
-  const view = new FeedView();
+  const model = createFeedModel();
+  const view = createFeedView();
   let debounce,
     continuation,
     disposed = false;
