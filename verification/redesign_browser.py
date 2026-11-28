@@ -17,7 +17,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page()
     paths = ['', 'task1/', 'task2/', 'task3/', 'task5/', 'task6/',
-             'task10/published/', 'task11/published/', 'task15/published/']
+             'task8/published/', 'task9/published/', 'task15/published/']
     for width in [320, 375, 768, 1024, 1440]:
         page.set_viewport_size({'width': width, 'height': 960})
         for path in paths:
@@ -61,5 +61,5 @@ with sync_playwright() as playwright:
     page.goto(os.environ.get('COURSE_NEXT_URL', 'http://127.0.0.1:3000') + '/')
     expect(page.locator('.connection-state')).to_be_visible()
     page.screenshot(path='/tmp/redesign-next-offline.png', full_page=True)
-    print('PASS: Next.js explains its local API requirement')
+    print('PASS: Next.js self-contained API entry page')
     browser.close()

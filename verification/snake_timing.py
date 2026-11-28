@@ -7,13 +7,12 @@ with sync_playwright() as playwright:
     page.add_init_script('''
       window.requestAnimationFrame = callback => { window.__scheduledFrame = callback; return 1; };
       window.cancelAnimationFrame = () => {};
+      const fill = CanvasRenderingContext2D.prototype.fillRect;
+      CanvasRenderingContext2D.prototype.fillRect = function(x,y,w,h) { if (this.fillStyle === '#0066cc') window.__headX = (x - 2) / 20; return fill.call(this,x,y,w,h); };
     ''')
     page.goto('http://127.0.0.1:8080/task6/')
     page.wait_for_function('typeof window.__scheduledFrame === "function"')
     result = page.evaluate('''async () => {
-      const { SnakeView } = await import('/task6/view.mjs');
-      // Observe rendered output, without adding debug exports to production code.
-      SnakeView.prototype.draw = model => { window.__headX = model.snake[0].x; };
       function simulate(fps) {
         document.querySelector('#restart').click();
         for (let i = 0; i <= fps; i++) window.__scheduledFrame(i * 1000 / fps);

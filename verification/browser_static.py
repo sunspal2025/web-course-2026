@@ -29,7 +29,7 @@ with sync_playwright() as p:
  page.locator('#task-input').fill('   ');page.get_by_role('button',name='Добавить',exact=True).click();expect(page.locator('#error')).to_have_text('Введите текст задачи.');assert page.locator('#tasks li').count()==0
  page.locator('#task-input').fill('Первая');page.get_by_role('button',name='Добавить',exact=True).click()
  page.locator('#task-input').fill('<img src=x onerror=alert(1)>');page.locator('#task-input').press('Enter');assert page.locator('#tasks li').count()==2;assert page.locator('#tasks img').count()==0
- page.locator('#tasks input').first.check();expect(page.locator('#stats')).to_have_text('Осталось: 1, Выполнено: 1')
+ page.locator('#tasks input').first.check();expect(page.locator('#stats')).to_have_text('Всего: 2, Осталось: 1, Выполнено: 1')
  page.get_by_role('button',name='Активные',exact=True).click();assert page.locator('#tasks li').count()==1
  page.get_by_role('button',name='Завершённые',exact=True).click();expect(page.locator('#tasks .text')).to_have_text('Первая')
  page.get_by_role('button',name='Все',exact=True).click();page.locator('#tasks button').first.click();assert page.locator('#tasks li').count()==1

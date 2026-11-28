@@ -128,11 +128,7 @@ with sync_playwright() as playwright:
     app = browser.new_page(reduced_motion='no-preference')
     app.on('pageerror', lambda error: errors.append(str(error)))
     requests = []
-    def proxy(route):
-        requests.append(route.request.url)
-        response = route.fetch(url=route.request.url.replace('http://localhost:3001', API))
-        route.fulfill(response=response)
-    app.route('http://localhost:3001/**', proxy)
+    app.on('request', lambda request: requests.append(request.url) if '/api/' in request.url else None)
     app.goto(NEXT + '/')
     expect(app.locator('.list li').first).to_be_visible()
     initial_requests = len(requests)
