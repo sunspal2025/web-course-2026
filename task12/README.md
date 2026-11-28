@@ -1,10 +1,6 @@
-# Zen-Money на Next.js
+# Zen-Money · Next.js со своим API
 
-Из корня: `npm ci`. API: `npm run server --workspace=task8`. В другом терминале: `npm run dev --workspace=task12`, открыть http://localhost:3000. Сборка: `npm run build --workspace=task12`, затем `npm start --workspace=task12`.
+Из корня `npm ci`, `npm run dev --workspace=task12`, открыть http://localhost:3000. Отдельные Express/json-server не нужны. Сборка: `npm run build --workspace=task12`, запуск: `npm start --workspace=task12`.
+`app/api/categories/route.js` — GET/POST; `app/api/transactions/route.js` — GET с SQL-фильтрами/POST; `[id]/route.js` — GET/PUT/DELETE. `lib/db.js` хранит одно подключение, schema/repository/validation переиспользуются из shared/finance. База создаётся в data/database.sqlite, путь можно задать DATABASE_PATH. MVC интерфейса: models/, controllers/, views/. Все клиентские запросы относительные `/api/...`.
 
-Файловые маршруты: `/`, `/add`, `/stats`. Общая навигация использует next/link. FinanceProvider загружает данные json-server на клиенте и делится состоянием через Context. API URL задаётся NEXT_PUBLIC_API_URL в .env.local; по умолчанию http://localhost:3001. Доработки занятия 13 находятся в этом же проекте, описание — ../task13/README.md.
-
-
-## Разделение MVC
-
-Общее приложение находится в task12: `models/finance.js` — правила и API; `controllers/use*Controller.js` — состояние и обработчики; `views/*View.jsx` — JSX. `app/` задаёт маршруты; `components/FinanceProvider.js` соединяет общий контроллер с контекстом. Task13 — публикация этого приложения, а не отдельный дубликат.
+Маршруты: /, /add, /stats, /transaction/[id]; навигация через next/link. Есть создание категорий, серверные фильтры, полный CRUD и обработка ошибок.

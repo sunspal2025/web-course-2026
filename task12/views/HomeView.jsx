@@ -4,6 +4,12 @@ import Connection from '../components/Connection';
 import { money } from '../lib/money';
 
 export default function HomeView({
+  category,
+  setCategory,
+  from,
+  setFrom,
+  to,
+  setTo,
   items,
   categories,
   loading,
@@ -32,6 +38,39 @@ export default function HomeView({
               <option value="income">Доходы</option>
               <option value="expense">Расходы</option>
             </select>
+          </label>
+          <label>
+            Категория
+            <select
+              aria-label="Категория фильтра"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option value="all">Все</option>
+              {categories.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            С
+            <input
+              aria-label="Дата с"
+              type="date"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+            />
+          </label>
+          <label>
+            По
+            <input
+              aria-label="Дата по"
+              type="date"
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+            />
           </label>
           <Link className="button-link" href="/add">
             Новая операция ↗

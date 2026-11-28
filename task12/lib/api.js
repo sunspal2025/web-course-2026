@@ -1,17 +1,16 @@
-const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 export async function request(path, options = {}) {
   try {
-    const response = await fetch(`${base}${path}`, {
+    const response = await fetch(`/api${path}`, {
       ...options,
       headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok)
-      throw new Error(
-        response.status === 404 ? 'Операция не найдена.' : `Ошибка сервера: ${response.status}`,
-      );
-    return response.status === 204 ? null : await response.json();
+    const data = response.status === 204 ? null : await response.json();
+    if (!response.ok) throw new Error(data?.error || `Ошибка сервера: ${response.status}`);
+    const normalize = (item) =>
+      item && 'category_id' in item ? { ...item, categoryId: String(item.category_id) } : item;
+    return Array.isArray(data) ? data.map(normalize) : normalize(data);
   } catch (error) {
-    throw new Error(`${error.message} Для работы с данными нужен json-server (localhost:3001).`);
+    throw new Error(`Не удалось выполнить запрос: ${error.message}`);
   }
 }

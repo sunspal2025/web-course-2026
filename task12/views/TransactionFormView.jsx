@@ -1,6 +1,12 @@
 'use client';
 import Connection from '../components/Connection';
 export default function TransactionFormView({
+  categoryName,
+  setCategoryName,
+  categoryType,
+  setCategoryType,
+  categoryError,
+  submitCategory,
   id,
   loading,
   connectionError,
@@ -67,6 +73,28 @@ export default function TransactionFormView({
           </button>
         </form>
       )}
+      <details className="panel">
+        <summary>Создать категорию</summary>
+        <form onSubmit={submitCategory}>
+          <label>
+            Название категории
+            <input
+              value={categoryName}
+              maxLength={100}
+              onChange={(event) => setCategoryName(event.target.value)}
+            />
+          </label>
+          <label>
+            Тип новой категории
+            <select value={categoryType} onChange={(event) => setCategoryType(event.target.value)}>
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+          {categoryError && <p role="alert">{categoryError}</p>}
+          <button disabled={busy || loading || Boolean(connectionError)}>Создать категорию</button>
+        </form>
+      </details>
     </>
   );
 }

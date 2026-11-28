@@ -4,8 +4,13 @@ export async function loadFinance() {
 }
 export async function saveTransaction(data, id) {
   return request(id == null ? '/transactions' : `/transactions/${encodeURIComponent(id)}`, {
-    method: id == null ? 'POST' : 'PATCH',
-    body: JSON.stringify(data),
+    method: id == null ? 'POST' : 'PUT',
+    body: JSON.stringify({
+      amount: data.amount,
+      category_id: Number(data.categoryId),
+      date: data.date,
+      comment: data.comment,
+    }),
   });
 }
 export async function deleteTransaction(id) {
@@ -51,4 +56,8 @@ export function validateTransaction(values, categories) {
   if (!categories.some((c) => String(c.id) === values.categoryId && c.type === values.type))
     return 'Категория должна соответствовать типу операции.';
   return '';
+}
+
+export async function addCategory(data) {
+  return request('/categories', { method: 'POST', body: JSON.stringify(data) });
 }
