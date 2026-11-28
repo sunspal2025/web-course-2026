@@ -1,0 +1,11 @@
+Public Vercel API verification 2026-11-28T09:01:41.106330+00:00
+GET /api/categories -> 200 [{"id":1,"name":"Еда","type":"expense"},{"id":2,"name":"Зарплата","type":"income"}]
+GET /api/transactions -> 200 [{"id":1,"amount":2400,"category_id":1,"date":"2026-10-02","comment":"Учебный пример: продукты","type":"expense"},{"id":2,"amount":65000,"category_id":2,"date":"2026-10-01","comment":"Учебный пример: зарплата","type":"income"}]
+POST /api/transactions -> 201 {"id":3,"amount":12.34,"category_id":1,"date":"2026-11-28","comment":"Deployment QA b01ad156","type":"expense"}
+GET /api/transactions/3 -> 200 {"id":3,"amount":12.34,"category_id":1,"date":"2026-11-28","comment":"Deployment QA b01ad156","type":"expense"}
+PUT /api/transactions/3 -> 200 {"id":3,"amount":23.45,"category_id":1,"date":"2026-11-28","comment":"Deployment QA b01ad156","type":"expense"}
+GET /api/transactions?type=expense&from=2026-11-28 -> 200 [{"id":3,"amount":23.45,"category_id":1,"date":"2026-11-28","comment":"Deployment QA b01ad156","type":"expense"}]
+DELETE /api/transactions/3 -> 204 
+PASS: real cloud GET/POST/PUT/DELETE, dynamic details and SQL filters worked across API route paths.
+Observed: data was shared across these warm invocations; persistence across cold starts/deployments was not tested and is not guaranteed for /tmp SQLite.
+PASS public browser: React task8/task9 add tasks; Next financial list loads through its deployed API; no uncaught JS errors.
