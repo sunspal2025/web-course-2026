@@ -1,8 +1,8 @@
-import { SnakeModel, moveInterval } from './model.mjs';
-import { SnakeView } from './view.mjs';
+import { createSnakeModel, moveInterval } from './model.mjs';
+import { createSnakeView } from './view.mjs';
 export function startSnake() {
-  const model = new SnakeModel();
-  const view = new SnakeView();
+  const model = createSnakeModel();
+  const view = createSnakeView();
   let lastTime = null,
     accumulator = 0,
     frame;
