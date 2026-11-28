@@ -16,12 +16,12 @@
 | [task5/](task5/README.md) | Simon | [Открыть](https://sunspal2025.github.io/web-course-2026/task5/) |
 | [task6/](task6/README.md) | Змейка на Canvas | [Открыть](https://sunspal2025.github.io/web-course-2026/task6/) |
 | [task7/](task7/README.md) | Бесконечная лента | [Открыть](https://sunspal2025.github.io/web-course-2026/task7/) |
-| [task8/](task8/README.md) | Zen-Money: CRUD | [Открыть](https://sunspal2025.github.io/web-course-2026/task8/); для CRUD нужен API :3001 |
-| [task9/](task9/README.md) | Zen-Money: фильтры и настройки | [Открыть](https://sunspal2025.github.io/web-course-2026/task9/); для CRUD нужен API :3001 |
-| [task10/](task10/README.md) | Todo на React | [Открыть](https://sunspal2025.github.io/web-course-2026/task10/) |
-| [task11/](task11/README.md) | React: сортировка и useEffect | [Открыть](https://sunspal2025.github.io/web-course-2026/task11/) |
-| [task12/](task12/README.md) | Zen-Money на Next.js | Next.js: локально :3000, [инструкция](task12/README.md) |
-| [task13/](task13/README.md) | Динамические маршруты и деплой | Next.js: локально :3000, [инструкция](task12/README.md) |
+| [task8/](task8/README.md) | React Todo: компоненты и props | [Открыть](https://sunspal2025.github.io/web-course-2026/task8/) |
+| [task9/](task9/README.md) | React: сортировки, сохранение, memo | [Открыть](https://sunspal2025.github.io/web-course-2026/task9/) |
+| [task10/](task10/README.md) | Собственный Express + SQLite API | localhost:3001 |
+| [task11/](task11/README.md) | Финансовый frontend, SQL-фильтры | [Открыть](https://sunspal2025.github.io/web-course-2026/task11/), нужен API |
+| [task12/](task12/README.md) | Next.js со своим API | [Vercel](https://web-course-2026-two.vercel.app/) |
+| [task13/](task13/README.md) | Маршруты, архитектура и деплой | Тот же проект Next.js |
 | [task14/](task14/README.md) | Jest и React Testing Library | `npm test`, [результат](task14/README.md) |
 | [task15/](task15/README.md) | Todo на Angular | [Открыть](https://sunspal2025.github.io/web-course-2026/task15/) |
 | [task16/](task16/README.md) | Защита итогового проекта | [Открыть](https://sunspal2025.github.io/web-course-2026/task16/) |
@@ -40,14 +40,14 @@ npm run build
 
 | Приложение | Команда | Адрес |
 | --- | --- | --- |
-| API финансов | `npm run server --workspace=task8` | http://localhost:3001 |
-| HTML Zen-Money | `npm run serve` | http://localhost:8080/task8/ или /task9/ |
-| React Todo | `npm run dev --workspace=task10` | http://localhost:5173/source.html |
-| React с сохранением | `npm run dev --workspace=task11` | http://localhost:5174/source.html |
-| Next.js Zen-Money | `npm run dev --workspace=task12` | http://localhost:3000 |
+| Express API (лаба 10) | `npm run server` | http://localhost:3001 |
+| Финансы (лаба 11) | `npm run serve` + Express в другом терминале | http://localhost:8080/task11/ |
+| React Todo (лаба 8) | `npm run dev --workspace=task8` | http://localhost:5173/source.html |
+| React с memo (лаба 9) | `npm run dev --workspace=task9` | http://localhost:5174/source.html |
+| Next.js со встроенным API | `npm run dev --workspace=task12` | http://localhost:3000 |
 | Angular Todo | `npm run dev --workspace=task15` | http://localhost:4200 |
 
-API и фронтенд запускаются в разных терминалах. json-server изменяет `task8/db.json`: перед экспериментами можно сделать копию файла. Работы 8–9 и 12–13 используют один и тот же сервер. В финансовых проектах localStorage хранит только настройки; операции находятся на сервере.
+Для 8/9 сервер не нужен, задачи девятой сохраняются в браузере. Для 10/11 операции находятся в SQLite за Express API. Для 12/13 всё находится в одном Next.js-процессе и отдельный сервер запускать не требуется. Старый json-server больше не используется.
 
 ## Публикация
 
@@ -57,7 +57,7 @@ GitHub Pages: `main / (root)`. HTML-работы публикуются напр
 npm run publish:static
 ```
 
-Next.js имеет серверный динамический маршрут и не запускается на статическом GitHub Pages. Его проект находится в `task12`, продолжение описано в `task13`. Первый деплой Vercel выполнен; [проект Vercel](https://vercel.com/slav6/web-course-2026). Публичный адрес Visit пока не передан владельцем.
+Next.js имеет серверный динамический маршрут и не запускается на статическом GitHub Pages. Его проект находится в `task12`, продолжение описано в `task13`. Первый деплой Vercel выполнен; [проект Vercel](https://vercel.com/slav6/web-course-2026). Публичный адрес: https://web-course-2026-two.vercel.app/. Встроенный API работает с SQLite; ограничения serverless описаны в task13/README.md.
 
 Для №2 по согласованию используется собственный макет. Телефон в резюме — подписанный учебный пример.
 
@@ -78,3 +78,5 @@ Java-разработчик, сейчас Business Analyst в GP Solutions. На
 
 
 Архитектура MVC с отдельными файлами модели, представления и контроллера описана в [ARCHITECTURE.md](ARCHITECTURE.md).
+
+Актуальное задание: [requirements/labs-bsa.md](requirements/labs-bsa.md). В исходном тексте внутри разделов встречаются старые номера 8–9 для backend; здесь номера соответствуют заголовкам: React 8/9, Express 10, frontend 11.

@@ -1,38 +1,14 @@
 # Карта кода для защиты
 
-## Где искать ключевые решения
+- 3: startTodo содержит состояние; render отображает; список использует делегирование.
+- 4–6: model.mjs — правила, view.mjs — DOM/Canvas, controller.mjs — события/таймеры/rAF; фабрики вместо классов.
+- 7: loadMore/fetch находится в модели, observer в представлении, debounce в контроллере.
+- 8: App вызывает useTodoController, передаёт props; TodoForm держит локальный текст и выбранное состояние.
+- 9: useMemo выбирает и сортирует копию; useCallback сохраняет функции; React.memo сравнивает props. При toggle меняется объект одной задачи, остальные сохраняют ссылки.
+- 10: shared/finance/db.js создаёт schema; repository.js формирует SQL WHERE с именованными параметрами; validation.js проверяет ввод; Express app.js подключает маршруты.
+- 11: api.getTransactions переводит настройки в query-параметры; model.load запрашивает выбранный и полный список, view рисует, controller координирует.
+- 12/13: app/api — HTTP-адаптер, lib/db.js — singleton, общая модель SQLite; браузер вызывает /api, а не localhost:3001. Views получают состояние от hooks.
+- 14: npm test; optimization.react.test.js доказывает отсутствие рендеров неизменённых заметок; finance-api.test.mjs проверяет реальный Express/SQLite.
+- 15: TodoModel — правила, TodoService — DI, TodoController — события, view.html — шаблон.
 
-| Работа | Файл и смысл |
-| --- | --- |
-| 1 | index.html: header/main/section/nav/footer; style.css: Flexbox |
-| 2 | style.css: базовая мобильная сетка и min-width 768/1200 |
-| 3 | script.js: массив tasks, render, filter/map, обработчик submit |
-| 4 | model.mjs: generateSecret, validateGuess, countBullsAndCows; view.mjs: DOM; controller.mjs: события |
-| 5 | model.mjs: sequence/phase; controller.mjs: таймеры; view.mjs: кнопки и звук |
-| 6 | model.mjs: spawnApple/checkCollision/update; view.mjs: draw; controller.mjs: loop |
-| 7 | model.mjs: posts/fetch; view.mjs: DOM/observer; controller.mjs: debounce/загрузка |
-| 8–9 | model.js — данные/правила; view.js — DOM; controller.js — события; api.js — HTTP |
-| 10 | src/model.js — операции; controller.js — hooks; view.jsx — JSX; App.jsx — сборка |
-| 11 | model.js фильтрует/сортирует/сохраняет; controller.js синхронизирует; view.jsx отображает |
-| 12–13 | app/ задаёт URL; models/ — правила/API; controllers/ — hooks; views/ — JSX |
-| 14 | cows.unit.test.js, todo.react.test.js, sort.logic.test.js |
-| 15 | model.ts хранит массив; controller.ts обрабатывает действия; view.html — шаблон; TodoService — DI |
-
-## Вопросы для самопроверки
-
-1. Почему textContent безопаснее innerHTML для введённого пользователем текста? Он вставляет текст, не исполняя HTML и обработчики событий.
-2. Почему нельзя сортировать state через tasks.sort()? sort меняет исходный массив; React ожидает новое значение и предсказуемые обновления.
-3. Чем Array.filter отличается от удаления данных? filter возвращает новый массив; в интерфейсе фильтр строится из полного списка и не стирает оригинал.
-4. Почему «быки и коровы» хранят код строкой? Чтобы сохранить ведущий ноль и сравнивать позиции цифр.
-5. Зачем phase в Simon? Это явное состояние: показываем, ждём ввод, переходим к раунду или завершили. CSS отвечает за вид, а не за правила.
-6. Зачем deltaTime в змейке? Частота rAF зависит от монитора; шаг по накопленному времени оставляет скорость постоянной.
-7. Почему response.ok проверяется отдельно? fetch не отклоняет Promise при HTTP 404/500 — только при сетевой ошибке.
-8. Зачем debounce? Отрисовка поиска происходит после паузы ввода; это не запрос на каждый символ.
-9. Где источник правды финансов? json-server и db.json. Копия массива во фронтенде нужна для отображения и обновляется после успешного ответа.
-10. Почему useEffect не используется для добавления задачи? Добавление — результат действия пользователя, его место в обработчике события. Effect синхронизирует с внешней системой.
-11. Что делает DI? Angular создаёт сервис и передаёт экземпляр компоненту; компонент не создаёт собственную независимую копию хранилища.
-12. Почему Next.js нельзя просто открыть как index.html? Приложение использует сборку и серверные динамические маршруты, для них нужен процесс Next.js.
-
-Перед защитой стоит изменить пару задач или стилей и самостоятельно пройти путь данных от формы до массива/сервера и обратно в интерфейс.
-
-Полная карта слоёв и правила DOM: [ARCHITECTURE.md](../ARCHITECTURE.md).
+Что объяснить: почему нельзя доверять клиентской валидации; как параметризованный SQL защищает значения; почему filter/sort реестры проще расширять; почему useCallback без React.memo не гарантирует пропуск рендера; почему SQLite на Vercel временная; чем Express-маршрут отличается от Next Route Handler.

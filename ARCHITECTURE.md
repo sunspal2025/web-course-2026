@@ -1,50 +1,34 @@
-# Архитектура и работа с DOM
+# Архитектура по актуальному заданию BSA
 
-Начиная с работы 4 приложения разделены на отдельные файлы MVC:
+Задание: [requirements/labs-bsa.md](requirements/labs-bsa.md). Номера берём из заголовков, поскольку внутри разделов сохранились старые упоминания 8–9.
 
-- **Model** хранит данные, проверяет правила и общается с API/хранилищем. Не знает о DOM.
-- **View** создаёт/обновляет DOM или Canvas, читает поля формы и передаёт пользовательские действия через callbacks. Не изменяет модель напрямую.
-- **Controller** связывает модель и представление, обрабатывает сценарии, управляет таймерами/эффектами и вызывает отображение.
-
-Путь действия: событие View → Controller → изменение Model → отображение View.
-
-## Файлы по лабораторным
-
-| Работа | Model | View | Controller / точка входа |
+| Лаба | Model | View | Controller |
 | --- | --- | --- | --- |
-| 4 — Быки и коровы | `task4/model.mjs` | `task4/view.mjs` | `task4/controller.mjs` и запуск |
-| 5 — Simon | `task5/model.mjs` | `task5/view.mjs`, включая звук | `task5/controller.mjs` и запуск |
-| 6 — Змейка | `task6/model.mjs` | `task6/view.mjs`: Canvas + DOM-счётчики | `task6/controller.mjs`: rAF и фиксированный шаг и запуск |
-| 7 — Лента | `task7/model.mjs`: fetch, данные и поиск | `task7/view.mjs`: карточки и IntersectionObserver | `task7/controller.mjs`: загрузка, debounce и жизненный цикл |
-| 8 — Финансы | `task8/model.js`, `api.js` | `task8/view.js` | `task8/controller.js`, запуск `main.js` |
-| 9 — Расширение финансов | `task9/model.js` → общая модель task8 | `task9/view.js` → общее представление task8 | `task9/controller.js` связывает собственные импорты с общим контроллером, `main.js` запускает |
-| 10 — React Todo | `task10/src/model.js` | `task10/src/view.jsx`, `components/*View.jsx` и компоненты отображения | `task10/src/controller.js`: hooks; `App.jsx` собирает слои |
-| 11 — React persistence | `task11/src/model.js`, переиспользуемые операции task10 | `task11/src/view.jsx` + компоненты task10 | `task11/src/controller.js`, `App.jsx` |
-| 12–13 — Next.js | `task12/models/finance.js`, `lib/api.js`, `lib/money.js` | `task12/views/*View.jsx`, компоненты оформления | `task12/controllers/use*Controller.js`; маршруты `app/` и контекст подключают слои |
-| 14 — Тесты | Проверяем модели приложений | RTL проверяет DOM React | Отдельного MVC-приложения нет |
-| 15–16 — Angular / защита | `task15/src/app/model.ts`, DI через `todo.service.ts` | `task15/src/app/view.html` | `task15/src/app/controller.ts`, компонент связывает шаблон и контроллер |
+| 3 | Локальный массив в startTodo | DOM в render | События в script.js, монолит с функциями |
+| 4 | task4/model.mjs: createBullsAndCowsModel | task4/view.mjs | task4/controller.mjs |
+| 5 | task5/model.mjs: createSimonModel | task5/view.mjs + звук | task5/controller.mjs + таймеры |
+| 6 | task6/model.mjs: createSnakeModel | task6/view.mjs, Canvas | task6/controller.mjs, rAF |
+| 7 | task7/model.mjs: createFeedModel | task7/view.mjs, DOM/observer | task7/controller.mjs, debounce |
+| 8 | task8/src/model.js, реестр фильтров | src/view.jsx и components | src/controller.js, hook вызывается App |
+| 9 | task9/src/model.js, реестр сортировок/storage | src/view.jsx и memo-компоненты | src/controller.js, useMemo/useCallback/useEffect |
+| 10 | shared/finance: SQLite/правила/SQL, server/model.js | server/view.js: JSON-ответы | server/controller.js, app.js: маршруты |
+| 11 | task11/model.js, api.js | task11/view.js: DOM | task11/controller.js, main.js запускает |
+| 12–13 | shared/finance + task12/lib/db.js + models/ | task12/views/ и JSX-компоненты | app/api Route Handlers и controllers/ |
+| 14 | Тестирует модели | RTL проверяет DOM | Отдельного приложения нет |
+| 15–16 | task15/src/app/model.ts, DI через todo.service.ts | view.html | controller.ts, AppComponent связывает слои |
 
-`task13` — публикация приложения из task12; `task14` — тестирование; `task16` — материалы защиты. Для них не создаём пустые model/view/controller, не участвующие в работе приложения.
+В играх 4–6 нет классов и IIFE: именованные фабричные функции возвращают объекты с локальным состоянием. Controller подключается в HTML напрямую как ES-модуль; отдельный script.js не нужен. В task3 состояние находится внутри именованной функции запуска, нет классов, IIFE и for/while.
 
-`.mjs` — стандартное расширение ES-модулей. В HTML используется `type="module"`. Открывать проект нужно через HTTP (`npm run serve`), чтобы импорты работали.
+DOM принадлежит представлениям: постоянные узлы кешируются, динамические списки собираются через DocumentFragment, пользовательский/сетевой текст вставляется textContent. Обработчики постоянных элементов связываются при запуске; в task3 применяется делегирование и сохранение фокуса. В React/Next/Angular DOM управляется шаблонами и стабильными key/trackBy.
 
-## DOM
+## Данные и API
 
-В обычном JavaScript ссылки на постоянные элементы сохраняются представлением, списки строятся вне документа через `DocumentFragment` и вставляются одним `replaceChildren`. Текст пользователя/сервера задаётся через `textContent`, не через `innerHTML`. В Todo task3 действия делегируются на список, фокус чекбокса сохраняется при перерисовке. Постоянные обработчики регистрируются один раз при запуске.
+- 8 — React state без сохранения, 9 — localStorage для задач, memo-оптимизация; backend не требуется.
+- 10/11 — Express на :3001 и SQLite. category_id/type/from/to обрабатываются SQL WHERE с параметрами, не фильтрацией операций на клиенте. Сводка считается по полному отдельному набору данных. Сервер валидирует тело независимо от frontend.
+- 12/13 — собственные /api/... в Next.js; Express отдельно не запускается. SQL и валидация переиспользуются, HTTP-адаптер меняется. lib/db.js сохраняет одно подключение на процесс. Локальная SQLite постоянная, Vercel /tmp — временная (см. task13).
 
-В React/Next.js DOM обновляется через JSX, props и state, со стабильными `key`. В Angular — через шаблон, bindings и `trackBy`. Ручные `createElement` внутри этих фреймворков не используются.
+## Запуск и проверка
 
-В змейке основной игровой экран остаётся Canvas: это требование лабораторной. DOM используется для управления, статуса и счётчиков. `model.update()` меняет состояние, `view.draw()` рисует; контроллер задаёт шаг 150 мс независимо от частоты кадров.
+Из корня: npm ci; npm test; npm run build. Статика: npm run serve. React: npm run dev --workspace=task8 или task9. Express: npm run server, frontend http://localhost:8080/task11/. Next: npm run dev --workspace=task12. Angular: npm run dev --workspace=task15.
 
-## Проверка
-
-```bash
-npm test
-node --test verification/mvc-models.test.mjs
-npm run build
-node scripts/publish-static.mjs
-```
-
-Дополнительный набор моделей запускается отдельно через `npm run test:models` и входит в общий `npm test`. Чистая Angular-модель компилируется установленным TypeScript и проверяется без запуска Angular. Существующие Jest-тесты модели игры загружают ES-модуль через VM Modules. Браузерные сценарии находятся в `verification/browser_static.py`, `verification/browser_frameworks.py`, `verification/snake_timing.py` и `verification/dom_browser.py` (Python Playwright).
-
-Финансовые проверки запускаются с отдельной копией `db.json` и API на порту 3301, чтобы не изменять пользовательские данные.
+Результаты: verification/bsa-results.txt. Браузерные сценарии: browser_static.py, bsa_browser.py; memo проверяется в task14/optimization.react.test.js; API — verification/finance-api.test.mjs. Тесты используют временные SQLite-файлы и отдельные порты 3300/3301, не пользовательский сервер.

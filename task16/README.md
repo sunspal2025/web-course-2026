@@ -1,10 +1,12 @@
-# Защита итогового проекта
+# Защита: Zen-Money на Next.js
 
-Открыть `/task16/`: план выступления на 5–7 минут и вопросы по архитектуре. Проект для показа — Zen-Money на Next.js (task12 + task13).
+Открыть https://web-course-2026-two.vercel.app/ или локально `npm run dev --workspace=task12`. Для локального Next.js отдельный API-процесс больше не нужен.
 
-Перед защитой: из корня `npm ci`, затем `npm run server --workspace=task8` и в другом терминале `npm run dev --workspace=task12`. Открыть http://localhost:3000. Время защиты нужно согласовать с преподавателем самостоятельно. Финальный чек-лист — в CHECKLIST.md корня.
+План на 5–7 минут:
+1. Добавить категорию и операцию, показать фильтры, изменение, подробности и удаление.
+2. Показать MVC: модели и SQL в shared/finance, HTTP Route Handlers в task12/app/api, клиентские controllers/ и views/.
+3. Сравнить Express из task10 и API Next.js: одинаковые правила/SQLite, разные HTTP-адаптеры; объяснить серверную валидацию и параметризованные WHERE.
+4. Показать React Todo 8–9: props/state, useEffect, useMemo, useCallback и React.memo.
+5. Запустить npm test и объяснить один тест, завершить ограничением SQLite в serverless.
 
-
-## Разделение MVC
-
-Защита и карта кода, отдельного приложения нет. MVC реализован в task4–12 и task15; task13/14/16 описывают публикацию, тестирование и защиту этих приложений. См. ../ARCHITECTURE.md.
+[Карта кода](CODE_GUIDE.md), [общий чек-лист](../CHECKLIST.md), [архитектура](../ARCHITECTURE.md).
