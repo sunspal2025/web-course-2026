@@ -12,3 +12,12 @@ function shutdown() {
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
+server.on('error', (error) => {
+  console.error(
+    error.code === 'EADDRINUSE'
+      ? 'Порт занят. Остановите прежний json-server/другой API или задайте PORT.'
+      : error.message,
+  );
+  db.close();
+  process.exit(1);
+});
