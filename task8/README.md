@@ -1,10 +1,4 @@
-# Zen-Money: CRUD
+# React Todo · компоненты и состояние
 
-Требуется Node.js 22+. Из корня репозитория: `npm ci`. В `task8` затем `npm run server` (API :3001). В другом терминале `npm start`, открыть http://localhost:8080/task8/.
-
-Операции и категории хранятся только в db.json на сервере. api.js отвечает за HTTP, model.js — за состояние и правила, view.js — за DOM, controller.js — за сценарии, main.js — за запуск. Есть GET/POST/PATCH/DELETE, сводка и обработка недоступного сервера. На Pages интерфейс виден, но для CRUD нужен локальный API. Перед проверкой можно сохранить копию db.json: изменения записываются на диск.
-
-
-## Разделение MVC
-
-`model.js` — данные, валидация и API; `view.js` — DOM; `controller.js` — сценарии; `main.js` — запуск. В task9 слои расширяют общую реализацию task8, без копирования бизнес-логики.
+Из корня: `npm ci`, `npm run dev --workspace=task8`, открыть http://localhost:5173/source.html. На Pages готовая версия — `task8/published/`.
+App вызывает контроллер-hook со state задач и передаёт props в View; model.js содержит операции и реестр фильтров. TodoForm имеет локальный ввод и выбор состояния новой задачи; TodoItem получает данные/колбэки через props, key — UUID. В этой версии намеренно нет memo/useMemo/useCallback; после обновления задачи очищаются.
