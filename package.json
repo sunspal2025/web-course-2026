@@ -3,18 +3,19 @@
   "private": true,
   "workspaces": [
     "task8",
-    "task10",
-    "task11",
+    "task9",
+    "task10/server",
     "task12",
     "task14",
     "task15"
   ],
   "scripts": {
     "test": "npm test --workspace=task14 && npm run test:models",
-    "build": "npm run build --workspace=task10 && npm run build --workspace=task11 && npm run build --workspace=task12 && npm run build --workspace=task15",
+    "build": "npm run build --workspace=task8 && npm run build --workspace=task9 && npm run build --workspace=task12 && npm run build --workspace=task15",
     "serve": "python3 -m http.server 8080 --bind 127.0.0.1",
-    "publish:static": "npm run build --workspace=task10 && npm run build --workspace=task11 && npm run build --workspace=task15 && node scripts/publish-static.mjs",
-    "test:models": "node --test verification/mvc-models.test.mjs"
+    "publish:static": "npm run build --workspace=task8 && npm run build --workspace=task9 && npm run build --workspace=task15 && node scripts/publish-static.mjs",
+    "test:models": "node --test verification/mvc-models.test.mjs verification/finance-api.test.mjs",
+    "server": "npm start --workspace=task10/server"
   },
   "engines": {
     "node": ">=22.12.0"

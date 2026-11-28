@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-for (const task of [10, 11, 15]) {
+for (const task of [8, 9, 15]) {
   const directory = path.join(root, `task${task}`);
   const source = path.join(directory, task === 15 ? 'dist/todo-angular/browser' : 'dist');
   const destination = path.join(directory, 'published');
