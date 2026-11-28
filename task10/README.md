@@ -1,12 +1,6 @@
-# Todo на React: компоненты
+# Zen-Money · собственный backend
 
-Из корня репозитория: `npm ci`, затем `npm run dev --workspace=task10`. Открыть http://localhost:5173/source.html. Production-сборка: `npm run build --workspace=task10`.
+Из корня: `npm ci`, `npm run server` (или `npm start --workspace=task10/server`). API: http://localhost:3001. SQLite создаётся автоматически в `task10/server/data/database.sqlite`, схема и демонстрационные категории/операции добавляются при первом запуске. В Git база не хранится.
+Model — server/model.js и shared/finance; Controller — server/controller.js; View JSON — server/view.js; app.js связывает маршруты с контроллерами. Серверная валидация, foreign keys и параметризованные SQL-запросы обязательны. Фронтенд занятия 11 — ../task11/.
 
-App подключает hook useTodoController: он хранит массив в useState, а представление и дочерние компоненты получают данные и обработчики через props. key — UUID задачи, TodoItem не дублирует состояние. Версия с сортировкой и сохранением — task11.
-
-Для Pages готовая сборка лежит в published/. Исходная HTML-точка входа Vite — source.html; index.html перенаправляет на опубликованную версию. Обновление сборок: npm run publish:static из корня.
-
-
-## Разделение MVC
-
-`src/model.js` — операции с задачами; `src/controller.js` — React hook состояния и обработчиков; `src/view.jsx` — JSX; `src/App.jsx` — сборка слоёв. React управляет DOM, ручных querySelector/createElement внутри компонентов нет.
+Для проверки: `npm run test:models`. [Лог реальных HTTP-запросов](../verification/backend-results.txt) включает GET, POST, PUT, DELETE, фильтры и ошибки. Подробности запуска — [server/README.md](server/README.md).
