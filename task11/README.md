@@ -1,12 +1,4 @@
-# Todo на React: сортировка и useEffect
+# Zen-Money · клиент Express + SQLite
 
-Из корня: `npm ci`, `npm run dev --workspace=task11`. Открыть http://localhost:5174/source.html. Сборка: `npm run build --workspace=task11`.
-
-Компоненты переиспользуются из task10, состояние находится в hook useTodoController. useState с ленивым инициализатором читает сохранённый список до первого render, useEffect записывает изменения. Повреждённый JSON обрабатывается; сортировка работает с копией массива и не меняет состояние напрямую. Тесты логики и компонентов — task14.
-
-Для Pages готовая сборка лежит в published/. Исходная HTML-точка входа Vite — source.html; index.html перенаправляет на опубликованную версию. Обновление сборок: npm run publish:static из корня.
-
-
-## Разделение MVC
-
-`src/model.js` — операции с задачами; `src/controller.js` — React hook состояния и обработчиков; `src/view.jsx` — JSX; `src/App.jsx` — сборка слоёв. React управляет DOM, ручных querySelector/createElement внутри компонентов нет.
+В первом терминале из корня `npm run server`, во втором `npm run serve`; открыть http://localhost:8080/task11/. На Pages тот же интерфейс требует запущенный локальный Express API.
+model.js — данные и сводка; view.js — DOM; controller.js — сценарии; api.js — fetch/async-await; main.js — запуск. CRUD использует GET/POST/PUT/DELETE. Фильтры category_id/type/from/to уходят в query-параметры и выполняются в SQL, не через фильтрацию операций в браузере. Сводка считается по полному списку; localStorage содержит только настройки. Необходимый backend находится в ../task10/server/.
