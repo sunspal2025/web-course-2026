@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { BullsAndCowsModel } from '../task4/model.mjs';
-import { SimonModel } from '../task5/model.mjs';
-import { SnakeModel, directions } from '../task6/model.mjs';
-import { FeedModel } from '../task7/model.mjs';
+import { createBullsAndCowsModel } from '../task4/model.mjs';
+import { createSimonModel } from '../task5/model.mjs';
+import { createSnakeModel, directions } from '../task6/model.mjs';
+import { createFeedModel } from '../task7/model.mjs';
 
 test('Bulls and cows: invalid guesses do not mutate state; win blocks further attempts; reset', () => {
-  const model = new BullsAndCowsModel();
+  const model = createBullsAndCowsModel();
   model.secret = '0123';
   assert.throws(() => model.guess('1123'));
   assert.equal(model.attempts.length, 0);
@@ -21,7 +21,7 @@ test('Bulls and cows: invalid guesses do not mutate state; win blocks further at
   assert.deepEqual(model.attempts, []);
 });
 test('Simon: ignores playback clicks, checks order, advances exactly once and resets', () => {
-  const model = new SimonModel();
+  const model = createSimonModel();
   model.nextRound();
   const first = model.sequence[0];
   assert.equal(model.answer(first), 'ignored');
@@ -37,7 +37,7 @@ test('Simon: ignores playback clicks, checks order, advances exactly once and re
   assert.deepEqual(model.sequence, []);
 });
 test('Snake: grows on apple, spawns on a free cell, forbids reversal and two turns per tick', () => {
-  const model = new SnakeModel();
+  const model = createSnakeModel();
   model.apple = { x: 6, y: 10 };
   model.update();
   assert.equal(model.snake.length, 4);
@@ -50,7 +50,7 @@ test('Snake: grows on apple, spawns on a free cell, forbids reversal and two tur
   assert.equal(model.pendingDirection, directions.up);
 });
 test('Snake: walls, body, moving tail, paused state and full-board victory', () => {
-  const model = new SnakeModel();
+  const model = createSnakeModel();
   model.snake = [
     { x: 19, y: 5 },
     { x: 18, y: 5 },
@@ -106,7 +106,7 @@ test('Feed: prevents overlapping requests, keeps data on HTTP failure, retries t
         resolve = done;
       });
     };
-    const model = new FeedModel();
+    const model = createFeedModel();
     const pending = model.loadMore();
     await model.loadMore();
     assert.equal(count, 1);
@@ -136,36 +136,6 @@ test('Feed: prevents overlapping requests, keeps data on HTTP failure, retries t
   }
 });
 
-test('Finance: filters do not mutate data, invalid ranges show nothing, rounding rejects sub-cent amounts', async () => {
-  const { FinanceModel } = await import('../task8/model.js');
-  const model = new FinanceModel(true);
-  model.transactions = [
-    { id: 1, type: 'income', amount: 20, date: '2026-10-01', categoryId: '1' },
-    { id: 2, type: 'expense', amount: 5.5, date: '2026-10-02', categoryId: '2' },
-  ];
-  model.categories = [
-    { id: '1', type: 'income' },
-    { id: '2', type: 'expense' },
-  ];
-  assert.deepEqual(model.summary, { income: 20, expense: 5.5, balance: 14.5 });
-  model.settings.type = 'income';
-  assert.equal(model.visible.length, 1);
-  assert.equal(model.transactions.length, 2);
-  model.settings.from = '2026-11-01';
-  model.settings.to = '2026-10-01';
-  assert.equal(model.invalidRange, true);
-  assert.equal(model.visible.length, 0);
-  assert.equal(
-    model.validate({ amount: '0.001', categoryId: '2', type: 'expense', date: '2026-10-01' })
-      .amount,
-    true,
-  );
-  assert.equal(
-    model.validate({ amount: '1', categoryId: '1', type: 'expense', date: '2026-10-01' })
-      .categoryId,
-    true,
-  );
-});
 test('Next finance: immutable selection, category totals, validation', async () => {
   const { selectTransactions, categoryExpenses, validateTransaction } =
     await import('../task12/models/finance.js');
@@ -205,4 +175,12 @@ test('Angular model: add, validate, toggle, select, remove without Angular or DO
   assert.equal(model.select('active').length, 1);
   model.remove(id);
   assert.equal(model.tasks.length, 1);
+});
+
+test('Snake fruit value controls score and gradual non-overlapping growth', () => {
+  const model = createSnakeModel({ fruitValue: 3 });
+  model.apple = { x: 6, y: 10 }; model.update(); model.apple = { x: 0, y: 0 };
+  model.update(); model.update();
+  assert.equal(model.score, 3); assert.equal(model.snake.length, 6);
+  assert.equal(new Set(model.snake.map(s => `${s.x},${s.y}`)).size, 6);
 });

@@ -2,9 +2,9 @@ import React from 'react';
 import { describe, test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import TodoForm from '../task10/src/components/TodoForm';
-import TodoItem from '../task10/src/components/TodoItem';
-import App from '../task10/src/App';
+import TodoForm from '../task8/src/components/TodoForm';
+import TodoItem from '../task8/src/components/TodoItem';
+import App from '../task8/src/App';
 describe('React Todo: пользовательские действия', () => {
   test('форма содержит поле с меткой и кнопку', () => {
     render(React.createElement(TodoForm, { onAdd: vi.fn() }));
@@ -17,7 +17,7 @@ describe('React Todo: пользовательские действия', () => 
     render(React.createElement(TodoForm, { onAdd }));
     await user.type(screen.getByRole('textbox'), '  Сделать лабу  ');
     await user.click(screen.getByRole('button', { name: 'Добавить' }));
-    expect(onAdd).toHaveBeenCalledExactlyOnceWith('Сделать лабу');
+    expect(onAdd).toHaveBeenCalledExactlyOnceWith('Сделать лабу', false);
     expect(screen.getByRole('textbox')).toHaveValue('');
   });
   test('пустой ввод не вызывает обработчик', async () => {
@@ -33,7 +33,7 @@ describe('React Todo: пользовательские действия', () => 
       onAdd = vi.fn();
     render(React.createElement(TodoForm, { onAdd }));
     await user.type(screen.getByRole('textbox'), 'Проверить код{Enter}');
-    expect(onAdd).toHaveBeenCalledWith('Проверить код');
+    expect(onAdd).toHaveBeenCalledWith('Проверить код', false);
   });
   test('удаление вызывает onDelete с id', async () => {
     const user = userEvent.setup(),

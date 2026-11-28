@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { selectTasks, readTasks } from '../task11/src/logic';
+import { selectTasks, readTasks } from '../task9/src/logic';
 const tasks = [
   { id: 'a', text: 'Яблоко', completed: false, createdAt: 1 },
   { id: 'b', text: 'Арбуз', completed: true, createdAt: 2 },
