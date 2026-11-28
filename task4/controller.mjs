@@ -1,8 +1,8 @@
-import { BullsAndCowsModel } from './model.mjs';
-import { BullsAndCowsView } from './view.mjs';
+import { createBullsAndCowsModel } from './model.mjs';
+import { createBullsAndCowsView } from './view.mjs';
 export function startBullsAndCows() {
-  const model = new BullsAndCowsModel();
-  const view = new BullsAndCowsView();
+  const model = createBullsAndCowsModel();
+  const view = createBullsAndCowsView();
   function restart() {
     model.reset();
     view.render(model);

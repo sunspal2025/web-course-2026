@@ -20,23 +20,23 @@ export function countBullsAndCows(secret, guess) {
   });
   return { bulls, cows };
 }
-
-export class BullsAndCowsModel {
-  constructor() {
-    this.reset();
-  }
-  reset() {
-    this.secret = generateSecret();
-    this.attempts = [];
-    this.won = false;
-  }
-  guess(value) {
-    if (this.won) return null;
-    if (!validateGuess(value))
-      throw new TypeError('Введите ровно четыре разные цифры без пробелов.');
-    const result = countBullsAndCows(this.secret, value);
-    this.attempts.push({ guess: value, ...result });
-    this.won = result.bulls === 4;
-    return result;
-  }
+export function createBullsAndCowsModel() {
+  const state = {
+    reset() {
+      state.secret = generateSecret();
+      state.attempts = [];
+      state.won = false;
+    },
+    guess(value) {
+      if (state.won) return null;
+      if (!validateGuess(value))
+        throw new TypeError('Введите ровно четыре разные цифры без пробелов.');
+      const result = countBullsAndCows(state.secret, value);
+      state.attempts.push({ guess: value, ...result });
+      state.won = result.bulls === 4;
+      return result;
+    },
+  };
+  state.reset();
+  return state;
 }
