@@ -154,3 +154,5 @@ PASS: 13 unique cards; all legacy redirects; nested CSS; Angular defense link; o
 
 GitHub Pages build 46286316657 completed successfully for the paired catalog.
 Vercel deployment with the old rootDirectory task12 failed. The canonical Next project is task12-13; its production build and CRUD passed locally. Change Root Directory to task12-13 and redeploy. Vercel is not authenticated in this environment. The previous production release remains available.
+
+Resolved 2026-11-29: Vercel CLI/MCP OAuth authenticated, rootDirectory updated to task12-13 and production redeployed successfully. Public API CRUD and SQL filters passed; see vercel-setup-results.txt.

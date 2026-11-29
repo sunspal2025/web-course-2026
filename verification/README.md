@@ -25,4 +25,4 @@ browser_frameworks.py оставлен как совместимая точка 
 
 Проверка объединённых папок, 13 карточек и прежних адресов: `python verification/paired_navigation.py`.
 
-Результаты объединения папок и каталога: [paired-results.txt](paired-results.txt). Для Vercel после переноса нужно сменить Root Directory на task12-13.
+Результаты объединения папок и каталога: [paired-results.txt](paired-results.txt). Vercel Root Directory уже настроен на task12-13; актуальная проверка — [vercel-setup-results.txt](vercel-setup-results.txt).

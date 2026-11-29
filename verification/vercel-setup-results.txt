@@ -1,0 +1,14 @@
+Vercel setup and deployment verification 2026-11-29T17:00:44.209476+00:00
+GET /api/categories -> 200
+GET /api/transactions -> 200
+POST /api/transactions -> 201
+GET /api/transactions/3 -> 200
+PUT /api/transactions/3 -> 200
+GET /api/transactions?type=expense&from=2026-11-29 -> 200
+DELETE /api/transactions/3 -> 204
+CLI 68.0.0: installed globally, authenticated; team slav6; project web-course-2026.
+Plugin vercel@openai-curated: installed, user-scoped, enabled; status command present.
+MCP: shared endpoint https://mcp.vercel.com registered; OAuth login succeeded. Current chat does not expose the new MCP tools until reload, so search_vercel_documentation/list_teams were not invoked through MCP in this session. Team and project access were verified via authenticated CLI.
+Project rootDirectory: task12-13 (verified via project inspect).
+Production deployment dpl_MEz8MWbH6gwMmtnF6DDEkvVibXGW: READY; alias https://web-course-2026-two.vercel.app
+Cloud API CRUD and SQL filters passed; temporary smoke operation removed.
