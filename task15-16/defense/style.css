@@ -1,4 +1,4 @@
-@import url('../course.css');
+@import url('../../course.css');
 details {
   border-top: 1px solid var(--line);
   padding: 18px 0;
