@@ -43,7 +43,7 @@ with sync_playwright() as playwright:
     passed('scroll reveal plays once and leaves content fully visible')
 
     page.locator('.work').last.focus()
-    page.wait_for_function('document.activeElement.getAttribute("href") === "task15-16/defense/"')
+    page.wait_for_function('document.activeElement.getAttribute("href") === "task15-16/published/"')
     page.wait_for_timeout(800)
     assert page.locator('.work').last.evaluate('el => getComputedStyle(el).opacity') == '1'
     passed('keyboard focus is not hidden by scroll reveal')
@@ -69,7 +69,7 @@ with sync_playwright() as playwright:
     page.emulate_media(reduced_motion='reduce')
     expect(page.locator('h1')).to_contain_text('Пальцев')
     page.go_back()
-    expect(page.locator('.work')).to_have_count(17)
+    expect(page.locator('.work')).to_have_count(13)
     page.wait_for_timeout(650)
     assert page.locator('main').evaluate('el => getComputedStyle(el).opacity') == '1'
     passed('anchor links, Back and changing Reduce Motion during navigation work')
@@ -100,7 +100,7 @@ with sync_playwright() as playwright:
 
     fallback = browser.new_page(java_script_enabled=False, reduced_motion='reduce')
     fallback.goto(BASE + '/')
-    expect(fallback.locator('.work')).to_have_count(17)
+    expect(fallback.locator('.work')).to_have_count(13)
     assert fallback.locator('.work').first.evaluate('el => getComputedStyle(el).opacity') == '1'
     fallback.locator('.work[href="task2/"]').click()
     expect(fallback.locator('h1')).to_contain_text('Java-разработка')

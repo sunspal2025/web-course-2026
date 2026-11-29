@@ -17,7 +17,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page()
     paths = ['', 'task1/', 'task2/', 'task3/', 'task5/', 'task6/',
-             'task8-9/published/', 'task8-9/published/', 'task15-16/published/']
+             'task8-9/published/', 'task10-11/client/', 'task15-16/published/']
     for width in [320, 375, 768, 1024, 1440]:
         page.set_viewport_size({'width': width, 'height': 960})
         for path in paths:
@@ -41,7 +41,7 @@ with sync_playwright() as playwright:
     page.goto('http://127.0.0.1:8080/')
     duration = page.locator('.work').first.evaluate('el => getComputedStyle(el).transitionDuration')
     assert float(duration.split(',')[0].strip().removesuffix('s')) < .01
-    assert page.locator('.work').count() == 17
+    assert page.locator('.work').count() == 13
     assert page.locator('.work .work-preview').count() == 3
     for preview in page.locator('.work-preview').all():
         preview.scroll_into_view_if_needed()
@@ -58,8 +58,16 @@ with sync_playwright() as playwright:
     assert page.locator('img').get_attribute('src') == '../assets/vyacheslav-paltsev.png'
     print('PASS: portrait, professional profile, project links and reduced motion')
     page.route('http://localhost:3001/**', lambda route: route.abort())
-    page.goto(os.environ.get('COURSE_NEXT_URL', 'http://127.0.0.1:3000') + '/')
+    page.goto(os.environ.get('COURSE_NEXT_URL', 'http://127.0.0.1:3300') + '/')
+    expect(page.locator('.list li').first).to_be_visible()
+    expect(page.locator('.connection-state')).to_have_count(0)
+    page.route('**/api/**', lambda route: route.abort())
+    page.reload()
     expect(page.locator('.connection-state')).to_be_visible()
-    page.screenshot(path='/tmp/redesign-next-offline.png', full_page=True)
-    print('PASS: Next.js self-contained API entry page')
+    page.unroute('**/api/**')
+    page.get_by_role('button', name='Повторить подключение').click()
+    expect(page.locator('.list li').first).to_be_visible()
+    expect(page.locator('.connection-state')).to_have_count(0)
+    page.screenshot(path='/tmp/redesign-next-connected.png', full_page=True)
+    print('PASS: Next.js own API, network error and retry recovery')
     browser.close()
