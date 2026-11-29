@@ -24,3 +24,5 @@ python verification/dom_browser.py
 browser_frameworks.py оставлен как совместимая точка запуска bsa_browser.py. Исторические отчёты до новой редакции не отражают текущую нумерацию; актуальные — bsa-results.txt, backend-results.txt, deployment-results.txt.
 
 Проверка объединённых папок, 13 карточек и прежних адресов: `python verification/paired_navigation.py`.
+
+Результаты объединения папок и каталога: [paired-results.txt](paired-results.txt). Для Vercel после переноса нужно сменить Root Directory на task12-13.

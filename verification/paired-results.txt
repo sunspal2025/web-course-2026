@@ -1,0 +1,156 @@
+Paired assignments verification 2026-11-29T16:54:27.690499+00:00
+
+40 unit/RTL/API tests
+
+> test
+> npm test --workspace=task14 && npm run test:models
+
+
+> test
+> node --experimental-vm-modules ../node_modules/jest/bin/jest.js --runInBand && vitest run
+
+(node:67075) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       15 passed, 15 total
+Snapshots:   0 total
+Time:        0.361 s
+Ran all test suites.
+
+ RUN  v4.1.12 /home/gpuser/web-course-2026/task14
+
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  19:47:28
+   Duration  3.20s (transform 274ms, setup 583ms, import 372ms, tests 1.36s, environment 3.00s)
+
+
+> test:models
+> node --test verification/mvc-models.test.mjs verification/finance-api.test.mjs
+
+GET /categories -> 200
+POST /categories -> 201
+POST /categories -> 400
+POST /transactions -> 201
+GET /transactions?category_id=3&type=expense&from=2026-11-01&to=2026-11-30 -> 200
+GET /transactions?category_id=3&type=income -> 200
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+POST /transactions -> 400
+GET /transactions?from=2026-12-01&to=2026-01-01 -> 400
+GET /transactions?category_id=1%20OR%201=1 -> 400
+PUT /transactions/99999 -> 404
+DELETE /transactions/99999 -> 404
+PUT /transactions/3 -> 200
+DELETE /transactions/3 -> 204
+GET /transactions/3 -> 404
+✔ Express and SQLite: full API contract, validation, SQL filters and persistence (222.456069ms)
+✔ Express serializes unexpected repository failures as HTTP 500 JSON (21.172723ms)
+(node:67219) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/gpuser/web-course-2026/task12-13/models/finance.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/gpuser/web-course-2026/task12-13/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Bulls and cows: invalid guesses do not mutate state; win blocks further attempts; reset (4.883951ms)
+✔ Simon: ignores playback clicks, checks order, advances exactly once and resets (0.417055ms)
+✔ Snake: grows on apple, spawns on a free cell, forbids reversal and two turns per tick (1.226117ms)
+✔ Snake: walls, body, moving tail, paused state and full-board victory (4.626749ms)
+✔ Feed: prevents overlapping requests, keeps data on HTTP failure, retries the same page and filters locally (1.078382ms)
+✔ Next finance: immutable selection, category totals, validation (17.577599ms)
+✔ Angular model: add, validate, toggle, select, remove without Angular or DOM (529.935863ms)
+✔ Snake fruit value controls score and gradual non-overlapping growth (0.736565ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 664.416948
+
+Production builds: React, Next, Angular
+
+> build
+> npm run build --workspace=task8-9 && npm run build --workspace=task12-13 && npm run build --workspace=task15-16
+
+
+> build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/source.html                            0.45 kB │ gzip:  0.30 kB
+dist/assets/InterVariable-DiVDrmQJ.woff2  352.24 kB
+dist/assets/source-B3nfFAmA.css             8.02 kB │ gzip:  2.57 kB
+dist/assets/source-DlukIKDd.js            228.07 kB │ gzip: 71.68 kB
+✓ built in 1.73s
+
+> build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.mjs took 37ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.3s
+  Running TypeScript ...
+  Finished TypeScript in 2ms ...
+  Collecting page data using 10 workers ...
+  Generating static pages using 10 workers (0/5) ...
+  Generating static pages using 10 workers (1/5) 
+  Generating static pages using 10 workers (2/5) 
+  Generating static pages using 10 workers (3/5) 
+✓ Generating static pages using 10 workers (5/5) in 812ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /add
+├ ƒ /api/categories
+├ ƒ /api/transactions
+├ ƒ /api/transactions/[id]
+├ ○ /stats
+└ ƒ /transaction/[id]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> build
+> ng build --base-href ./
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main.js             | main          | 166.09 kB |                46.15 kB
+polyfills.js        | polyfills     |  34.59 kB |                11.33 kB
+styles.css          | styles        |   8.03 kB |                 2.19 kB
+
+                    | Initial total | 208.71 kB |                59.67 kB
+
+Application bundle generation complete. [4.610 seconds]
+
+Output location: /home/gpuser/web-course-2026/task15-16/dist/todo-angular
+
+task8-9: production bundle copied to published/
+task15-16: production bundle copied to published/
+
+Combined application scenarios
+PASS task8-9: React add, initial completed state, filters, delete, sorting and persistence
+PASS task10-11/client: Express CRUD, PUT, SQL filter query parameters, date filter and reset
+PASS task12-13–13: own API routes, create/edit/delete/details and server filtering without localhost:3001
+PASS responsive pages and no uncaught JavaScript errors
+
+Catalog and old links
+PASS: 13 unique cards; all legacy redirects; nested CSS; Angular defense link; one physical Next source with a legacy HTML redirect.
+
+GitHub Pages build 46286316657 completed successfully for the paired catalog.
+Vercel deployment with the old rootDirectory task12 failed. The canonical Next project is task12-13; its production build and CRUD passed locally. Change Root Directory to task12-13 and redeploy. Vercel is not authenticated in this environment. The previous production release remains available.
