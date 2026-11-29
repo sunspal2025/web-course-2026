@@ -1,0 +1,37 @@
+Повторная проверка курса — 2026-11-29
+Требования: requirements/labs-bsa.md; пары определены по заголовкам новой редакции.
+
+PASS npm test: 15 Jest + 15 Vitest/RTL + 10 Node = 40 tests.
+PASS npm run build: React 8–9, Next.js 12–13, Angular 15–16.
+PASS browser_static.py: HTML/CSS 1–7, Flexbox, мобильное меню/44px,
+  Todo, Быки и коровы, Simon/restart timers, Canvas/restart, feed pagination/error/retry.
+PASS bsa_browser.py: React add/completed/filter/sort/storage/delete;
+  Express SQL filters/CRUD/PUT; Next own API/category/create/detail/edit/delete/filter.
+PASS dom_browser.py: delegated events, checkbox focus, safe local and remote text.
+PASS snake_timing.py: fixed movement rate at 60 and 144 Hz.
+PASS paired_navigation.py: 13 cards, all legacy redirects, nested CSS;
+  Angular empty validation/add/toggle/filter/delete and defense link.
+PASS redesign_browser.py: 9 pages at 320/375/768/1024/1440; no horizontal overflow;
+  button contrast, portrait, reduced motion; Next API error/retry recovery.
+PASS motion_browser.py: one-shot animations, keyboard focus, reduced motion,
+  CSS-only mobile menu, no-JS navigation, Ctrl-click, bounded prefetch/Save-Data,
+  Next route transitions and retained shared data. No uncaught JS errors.
+
+Live GitHub Pages check: 13 cards labelled 00–07, 08–09, 10–11, 12–13, 14, 15–16.
+All 13 card destinations returned HTTP 200.
+https://sunspal2025.github.io/web-course-2026/
+Live Next.js: transactions visible through own API, no connection error.
+https://web-course-2026-two.vercel.app/
+
+Layout: one source folder/card for each pair:
+task8-9; task10-11 (server/client); task12-13; task15-16 (Angular/defense).
+Earlier numbered folders are compatibility redirects, not duplicate implementations.
+MVC: game/feed model.mjs/view.mjs/controller.mjs; framework models/controllers/views;
+Express backend layers and common SQL repository. Labs 1–2 remain HTML/CSS only.
+Lab 10–11 requires its Express server as described in README. Next has its own API.
+
+Changes during audit: repaired obsolete browser assertions (17 -> 13 cards,
+old defense-card target, old Next external-backend assumption), replaced a duplicate
+visual-check path with Express client, added Angular UI behavior checks.
+No application defect was reproduced in the tested scenarios.
+Test databases were isolated /tmp/course-audit-nov29-*.sqlite files.

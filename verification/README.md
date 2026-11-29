@@ -26,3 +26,8 @@ browser_frameworks.py оставлен как совместимая точка 
 Проверка объединённых папок, 13 карточек и прежних адресов: `python verification/paired_navigation.py`.
 
 Результаты объединения папок и каталога: [paired-results.txt](paired-results.txt). Vercel Root Directory уже настроен на task12-13; актуальная проверка — [vercel-setup-results.txt](vercel-setup-results.txt).
+
+Полная повторная проверка 29.11.2026: [audit-2026-11-29.txt](audit-2026-11-29.txt).
+Дополнительно к сценариям выше: `python verification/paired_navigation.py`,
+`python verification/redesign_browser.py`, `python verification/motion_browser.py`.
+Для последних двух используется тот же отдельный Next.js на :3300.
