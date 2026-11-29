@@ -43,7 +43,7 @@ with sync_playwright() as playwright:
     passed('scroll reveal plays once and leaves content fully visible')
 
     page.locator('.work').last.focus()
-    page.wait_for_function('document.activeElement.getAttribute("href") === "task16/"')
+    page.wait_for_function('document.activeElement.getAttribute("href") === "task15-16/defense/"')
     page.wait_for_timeout(800)
     assert page.locator('.work').last.evaluate('el => getComputedStyle(el).opacity') == '1'
     passed('keyboard focus is not hidden by scroll reveal')

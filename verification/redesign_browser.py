@@ -17,7 +17,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page()
     paths = ['', 'task1/', 'task2/', 'task3/', 'task5/', 'task6/',
-             'task8/published/', 'task9/published/', 'task15/published/']
+             'task8-9/published/', 'task8-9/published/', 'task15-16/published/']
     for width in [320, 375, 768, 1024, 1440]:
         page.set_viewport_size({'width': width, 'height': 960})
         for path in paths:
@@ -46,7 +46,7 @@ with sync_playwright() as playwright:
     for preview in page.locator('.work-preview').all():
         preview.scroll_into_view_if_needed()
         page.wait_for_function('el => el.complete && el.naturalWidth > 0', arg=preview.element_handle())
-        assert preview.evaluate('el => ["task3/", "task6/", "task12/"].includes(el.closest("a").getAttribute("href"))')
+        assert preview.evaluate('el => ["task3/", "task6/", "task12-13/"].includes(el.closest("a").getAttribute("href"))')
     tile = page.locator('.work').nth(1)
     tile.hover()
     assert tile.evaluate('el => getComputedStyle(el).color') == 'rgb(255, 255, 255)' 

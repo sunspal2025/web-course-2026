@@ -7,8 +7,8 @@
 Для bsa_browser.py нужны **отдельные тестовые серверы**, чтобы не изменять рабочие базы:
 
 ```bash
-PORT=3301 DATABASE_PATH=/tmp/course-bsa-express.sqlite node task10/server/server.js
-# В другом терминале из task12:
+PORT=3301 DATABASE_PATH=/tmp/course-bsa-express.sqlite node task10-11/server/server.js
+# В другом терминале из task12-13:
 DATABASE_PATH=/tmp/course-bsa-next.sqlite node ../node_modules/next/dist/bin/next start --port 3300
 ```
 
@@ -22,3 +22,5 @@ python verification/dom_browser.py
 ```
 
 browser_frameworks.py оставлен как совместимая точка запуска bsa_browser.py. Исторические отчёты до новой редакции не отражают текущую нумерацию; актуальные — bsa-results.txt, backend-results.txt, deployment-results.txt.
+
+Проверка объединённых папок, 13 карточек и прежних адресов: `python verification/paired_navigation.py`.
