@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import TodoItem from '../../../task8/src/components/TodoItem';
+import TodoItem from './TodoItem';
 export const MemoTodoItem = memo(TodoItem);
 export default memo(function TodoList({ tasks, onToggle, onDelete }) {
   return tasks.length ? (

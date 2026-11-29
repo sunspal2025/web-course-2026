@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { selectTasks, readTasks, writeTasks } from './model';
-import { createTask, toggleTask, removeTask } from '../../task8/src/model';
+import { createTask, toggleTask, removeTask } from './model';
 
 export function useTodoController() {
   const [tasks, setTasks] = useState(() => readTasks());
@@ -35,4 +35,23 @@ export function useTodoController() {
     setSort,
     visible,
   };
+}
+
+export function useTodoFormController(onAdd) {
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  const [completed, setCompleted] = useState(false);
+  function submit(event) {
+    event.preventDefault();
+    const value = text.trim();
+    if (!value) {
+      setError('Введите текст задачи.');
+      return;
+    }
+    onAdd(value, completed);
+    setText('');
+    setError('');
+  }
+
+  return { text, setText, error, submit, completed, setCompleted };
 }

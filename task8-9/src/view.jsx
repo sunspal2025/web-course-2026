@@ -1,9 +1,9 @@
 import { memo } from 'react';
 import { taskSorts } from './model';
-import TodoForm from '../../task8/src/components/TodoForm';
+import TodoForm from './components/TodoForm';
 import TodoList from './components/TodoList';
-import Filters from '../../task8/src/components/Filters';
-import Stats from '../../task8/src/components/Stats';
+import Filters from './components/Filters';
+import Stats from './components/Stats';
 const MemoStats = memo(Stats);
 const MemoFilters = memo(Filters);
 export default function TodoView({
@@ -22,7 +22,7 @@ export default function TodoView({
     <>
       <header className="topbar">
         <a href="../../">ВП / Практикум</a>
-        <span>Работа 09 · React + useEffect</span>
+        <span>Работы 08–09 · React Todo</span>
       </header>
       <main>
         <p className="eyebrow">Фокус / Сохранение и порядок</p>
