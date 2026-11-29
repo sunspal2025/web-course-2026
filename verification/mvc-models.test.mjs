@@ -138,7 +138,7 @@ test('Feed: prevents overlapping requests, keeps data on HTTP failure, retries t
 
 test('Next finance: immutable selection, category totals, validation', async () => {
   const { selectTransactions, categoryExpenses, validateTransaction } =
-    await import('../task12/models/finance.js');
+    await import('../task12-13/models/finance.js');
   const items = [
     { id: 1, type: 'expense', categoryId: 1, amount: 0.1, date: '2026-10-01' },
     { id: 2, type: 'expense', categoryId: 1, amount: 0.2, date: '2026-10-02' },
@@ -157,7 +157,7 @@ test('Next finance: immutable selection, category totals, validation', async () 
 });
 test('Angular model: add, validate, toggle, select, remove without Angular or DOM', async () => {
   const { default: ts } = await import('typescript');
-  const source = await readFile(new URL('../task15/src/app/model.ts', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../task15-16/src/app/model.ts', import.meta.url), 'utf8');
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
   });

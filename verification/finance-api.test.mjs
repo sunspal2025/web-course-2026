@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createModel } from '../task10/server/model.js';
-import { createApp } from '../task10/server/app.js';
+import { createModel } from '../task10-11/server/model.js';
+import { createApp } from '../task10-11/server/app.js';
 
 test('Express and SQLite: full API contract, validation, SQL filters and persistence', async () => {
   const directory = mkdtempSync(join(tmpdir(), 'course-sql-'));

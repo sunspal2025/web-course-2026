@@ -2,20 +2,19 @@
   "name": "web-course-2026",
   "private": true,
   "workspaces": [
-    "task8",
-    "task9",
-    "task10/server",
-    "task12",
+    "task8-9",
+    "task10-11/server",
+    "task12-13",
     "task14",
-    "task15"
+    "task15-16"
   ],
   "scripts": {
     "test": "npm test --workspace=task14 && npm run test:models",
-    "build": "npm run build --workspace=task8 && npm run build --workspace=task9 && npm run build --workspace=task12 && npm run build --workspace=task15",
+    "build": "npm run build --workspace=task8-9 && npm run build --workspace=task12-13 && npm run build --workspace=task15-16",
     "serve": "python3 -m http.server 8080 --bind 127.0.0.1",
-    "publish:static": "npm run build --workspace=task8 && npm run build --workspace=task9 && npm run build --workspace=task15 && node scripts/publish-static.mjs",
+    "publish:static": "npm run build --workspace=task8-9 && npm run build --workspace=task15-16 && node scripts/publish-static.mjs",
     "test:models": "node --test verification/mvc-models.test.mjs verification/finance-api.test.mjs",
-    "server": "npm start --workspace=task10/server"
+    "server": "npm start --workspace=task10-11/server"
   },
   "engines": {
     "node": ">=22.12.0"

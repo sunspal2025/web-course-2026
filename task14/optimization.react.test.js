@@ -3,7 +3,7 @@ import { test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 const { renders } = vi.hoisted(() => ({ renders: vi.fn() }));
-vi.mock('../task8/src/components/TodoItem', () => ({
+vi.mock('../task8-9/src/components/TodoItem', () => ({
   default: (props) => {
     renders(props.task.text);
     return React.createElement(
@@ -13,7 +13,7 @@ vi.mock('../task8/src/components/TodoItem', () => ({
     );
   },
 }));
-import App from '../task9/src/App';
+import App from '../task8-9/src/App';
 test('memoized items do not render while typing or when a different task changes', async () => {
   localStorage.clear();
   renders.mockClear();

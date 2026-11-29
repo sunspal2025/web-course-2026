@@ -2,9 +2,9 @@ import React from 'react';
 import { describe, test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import TodoForm from '../task8/src/components/TodoForm';
-import TodoItem from '../task8/src/components/TodoItem';
-import App from '../task8/src/App';
+import TodoForm from '../task8-9/src/components/TodoForm';
+import TodoItem from '../task8-9/src/components/TodoItem';
+import App from '../task8-9/src/App';
 describe('React Todo: пользовательские действия', () => {
   test('форма содержит поле с меткой и кнопку', () => {
     render(React.createElement(TodoForm, { onAdd: vi.fn() }));
