@@ -28,6 +28,7 @@
 
 ```bash
 npm ci
+npm run bdd:install --workspace=task14
 npm test
 npm run build
 ```
@@ -78,3 +79,7 @@ Java-разработчик, сейчас Business Analyst в GP Solutions. На
 ## Парные работы
 
 Пары из задания объединены физически: task8-9, task10-11 (server/client), task12-13, task15-16 (приложение/defense). В каталоге — одна карточка на пару, всего 13 проектов. Старые task8/task9/task10/task11/task13/task15/task16 содержат только HTML-перенаправления для сохранения прежних ссылок. task12 тоже содержит только перенаправление; в настройках Vercel корневая папка должна быть task12-13. Дубликатов исходного кода нет.
+
+BDD лабы 14: один раз `npm run bdd:install --workspace=task14` после `npm ci`;
+затем `npm run test:bdd` или общий `npm test`. Cucumber + Playwright автоматически
+поднимают тестовый сервер и проверяют пять сценариев. Отчёт: `test-results/bdd-report.html`.

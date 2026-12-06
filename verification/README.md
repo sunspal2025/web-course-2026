@@ -1,6 +1,6 @@
 # Проверка новой редакции BSA
 
-`npm ci && npm test` запускает Jest, Vitest/RTL и Node test. Лог — bsa-results.txt. Проверяются модели игр, React 8/9, сортировки, мемоизация, все Express API сценарии и SQLite persistence.
+`npm ci`, однократно `npm run bdd:install --workspace=task14`, затем `npm test` запускают Jest, Vitest/RTL, Node test и Cucumber/Playwright BDD. Лог — bsa-results.txt. Проверяются модели игр, React 8/9, сортировки, мемоизация, все Express API сценарии и SQLite persistence.
 
 Браузер: Python Playwright (`pip install -r verification/requirements.txt`, затем `playwright install chromium`). Сначала `npm run build` и `node scripts/publish-static.mjs`, статический сервер `npm run serve` на :8080.
 
@@ -31,3 +31,7 @@ browser_frameworks.py оставлен как совместимая точка 
 Дополнительно к сценариям выше: `python verification/paired_navigation.py`,
 `python verification/redesign_browser.py`, `python verification/motion_browser.py`.
 Для последних двух используется тот же отдельный Next.js на :3300.
+
+BDD лабы 14: после `npm ci` выполнить `npm run bdd:install --workspace=task14`.
+`npm run test:bdd` запускает пять Cucumber/Playwright-сценариев React Todo;
+они также включены в `npm test`. Ручной сервер для BDD не нужен.
